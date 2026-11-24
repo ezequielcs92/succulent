@@ -8,7 +8,7 @@ export const navLinks = [
 
 export const contact = {
   email: "info@succulent-spirits.com",
-  phone: "+31638861791",
+  phone: "+31638601791",
   address: ["P.O. Box 51007, 1007 EA Amsterdam,", "The Netherlands"],
   instagram: "https://www.instagram.com/succulentspirits/",
 };

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
-import Placeholder from "@/components/ui/Placeholder";
-import Reveal from "@/components/ui/Reveal";
+import { Canvas, Rise } from "@/components/ui/canvas";
 import PostCard from "@/components/sections/PostCard";
 import { formatPostDate, posts } from "@/data/posts";
+import { u } from "@/lib/u";
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -16,57 +17,174 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return { title: `${post.title} | Succulent Spirits & Co.`, description: post.subtitle };
 }
 
+function Photo({ src, h, stretch }: { src: string; h?: number; stretch?: boolean }) {
+  return (
+    <div className="relative min-w-0 flex-1 overflow-hidden" style={{ height: h ? u(h) : undefined, alignSelf: stretch ? "stretch" : undefined }}>
+      <Image src={src} alt="" fill sizes="50vw" className="object-cover" />
+      <div className="absolute inset-0 bg-black/20" />
+    </div>
+  );
+}
+
+function Paras({ items, fs, lh }: { items: string[]; fs: number; lh: number }) {
+  return (
+    <div className="min-w-0 flex-1 font-mono" style={{ fontSize: u(fs), lineHeight: lh, display: "flex", flexDirection: "column", gap: u(fs * lh) }}>
+      {items.map((t) => (
+        <p key={t.slice(0, 24)}>{t}</p>
+      ))}
+    </div>
+  );
+}
+
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = posts.find((p) => p.slug === slug);
   if (!post) notFound();
 
-  const more = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
-  const [first, second, ...restParas] = post.body;
+  const more = [...posts]
+    .filter((p) => p.slug !== post.slug)
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 3);
+  const date = formatPostDate(post.date);
+  const b = post.body;
 
   return (
     <article className="bg-brand-cream text-brand-black">
-      <div className="mx-auto max-w-[1100px] px-6 pb-20 pt-32 md:px-10 md:pb-28 md:pt-40">
-        <h1 className="max-w-[900px] text-[clamp(34px,5.4vw,76px)] font-black leading-[0.9]">{post.title}</h1>
-        <p className="mt-5 max-w-[760px] font-mono text-[11px] uppercase leading-[1.4] md:text-[12px]">{post.subtitle}</p>
-        <p className="mt-4 font-mono text-[10px] uppercase">{formatPostDate(post.date)}</p>
+      {/* Desktop — 1512px frame, 1256px column */}
+      <div className="hidden lg:block">
+        <Canvas w={1512}>
+          <div style={{ paddingTop: u(155) }}>
+            <div style={{ padding: `${u(55)} ${u(128)}`, display: "flex", flexDirection: "column", gap: u(50) }}>
+              <Rise>
+                <div className="flex flex-col uppercase" style={{ gap: u(32) }}>
+                  <h1 className="font-display font-black" style={{ fontSize: u(100), lineHeight: 0.8, letterSpacing: u(-1) }}>
+                    {post.title}
+                  </h1>
+                  <p className="font-mono" style={{ fontSize: u(24), lineHeight: 1.3 }}>
+                    {post.subtitle}
+                  </p>
+                  <p className="font-mono" style={{ fontSize: u(18), lineHeight: 1.2 }}>
+                    {date}
+                  </p>
+                </div>
+              </Rise>
 
-        {post.image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={post.image} alt="" className="mt-8 aspect-[16/7] w-full object-cover" />
-        ) : (
-          <Placeholder aspect="aspect-[16/7]" label="Cover" className="mt-8" />
-        )}
+              <div className="flex flex-col" style={{ gap: u(72) }}>
+                <Rise>
+                  <div className="relative overflow-hidden" style={{ height: u(520) }}>
+                    <Image src={post.image} alt="" fill priority sizes="85vw" className="object-cover" />
+                    <div className="absolute inset-0 bg-black/20" />
+                  </div>
+                </Rise>
+                <Rise>
+                  <div className="font-mono" style={{ fontSize: u(18), lineHeight: 1.2, display: "flex", flexDirection: "column", gap: u(21.6) }}>
+                    {b.intro.map((t) => (
+                      <p key={t.slice(0, 24)}>{t}</p>
+                    ))}
+                  </div>
+                </Rise>
+                <Rise>
+                  <div className="flex" style={{ gap: u(15) }}>
+                    <Paras items={b.sideA} fs={18} lh={1.2} />
+                    <Photo src={b.sideAImage} stretch />
+                  </div>
+                </Rise>
+                <Rise>
+                  <blockquote className="flex flex-col" style={{ gap: u(15) }}>
+                    <p className="font-display font-black uppercase" style={{ fontSize: u(64), lineHeight: 0.8, letterSpacing: u(-0.64) }}>
+                      “{b.quote}”
+                    </p>
+                    <footer className="font-mono" style={{ fontSize: u(18), lineHeight: 1.2, textAlign: "right" }}>
+                      <span style={{ marginRight: u(4) }}>•</span> {b.quoteBy}
+                    </footer>
+                  </blockquote>
+                </Rise>
+                <Rise>
+                  <div className="flex" style={{ gap: u(15) }}>
+                    <Photo src={b.sideBImage} stretch />
+                    <Paras items={b.sideB} fs={18} lh={1.2} />
+                  </div>
+                </Rise>
+                <Rise>
+                  <p className="font-mono" style={{ fontSize: u(18), lineHeight: 1.2 }}>
+                    {b.closing}
+                  </p>
+                </Rise>
+              </div>
+            </div>
 
-        <div className="mt-8 space-y-5 font-mono text-[11px] leading-[1.45] md:text-[12px]">
-          <p>{first}</p>
-          <p>{second}</p>
-        </div>
-
-        {post.quote && (
-          <blockquote className="mt-12">
-            <p className="font-display text-[clamp(24px,3.4vw,44px)] uppercase leading-[0.95]">“{post.quote}”</p>
-            <footer className="mt-3 text-right font-mono text-[10px]">— Lorem Ipsum</footer>
-          </blockquote>
-        )}
-
-        <div className="mt-10 grid gap-6 md:grid-cols-[1fr_1.1fr]">
-          <Placeholder aspect="aspect-[4/3]" label="Detail" />
-          <div className="space-y-5 font-mono text-[11px] leading-[1.45] md:text-[12px]">
-            {restParas.map((t, i) => (
-              <p key={i}>{t}</p>
-            ))}
+            <div style={{ padding: `0 ${u(128)} ${u(70)}` }}>
+              <Rise>
+                <h2
+                  className="font-heading normal-case"
+                  style={{ height: u(250), display: "flex", alignItems: "center", fontSize: u(160), lineHeight: 0.9, transform: "rotate(-4.87deg)" }}
+                >
+                  More stuff
+                </h2>
+              </Rise>
+              <div style={{ marginTop: u(16), display: "grid", gridTemplateColumns: `repeat(3, ${u(380)})`, justifyContent: "space-between", width: u(1250) }}>
+                {more.map((p) => (
+                  <Rise key={p.slug}>
+                    <PostCard post={p} />
+                  </Rise>
+                ))}
+              </div>
+            </div>
           </div>
-        </div>
+        </Canvas>
+      </div>
 
-        <Reveal className="mt-20">
-          <h2 className="font-heading text-[clamp(48px,7vw,96px)] normal-case leading-[0.95]">More stuff</h2>
-          <div className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {more.map((p) => (
-              <PostCard key={p.slug} post={p} />
-            ))}
+      {/* Mobile — adapted from the 393px type scale */}
+      <div className="lg:hidden">
+        <Canvas w={393} maxW={560}>
+          <div style={{ padding: `${u(120)} ${u(33)} ${u(70)}` }}>
+            <Rise>
+              <h1 className="font-display font-black uppercase" style={{ fontSize: u(50), lineHeight: 0.8, letterSpacing: u(-0.5) }}>
+                {post.title}
+              </h1>
+              <p className="font-mono uppercase" style={{ marginTop: u(20), fontSize: u(16), lineHeight: 1.3 }}>
+                {post.subtitle}
+              </p>
+              <p className="font-mono uppercase" style={{ marginTop: u(14), fontSize: u(14), lineHeight: 1.2 }}>
+                {date}
+              </p>
+            </Rise>
+            <div className="relative overflow-hidden" style={{ marginTop: u(30), height: u(240) }}>
+              <Image src={post.image} alt="" fill priority sizes="92vw" className="object-cover" />
+              <div className="absolute inset-0 bg-black/20" />
+            </div>
+            <div className="font-mono" style={{ marginTop: u(30), fontSize: u(14), lineHeight: 1.4, display: "flex", flexDirection: "column", gap: u(19.6) }}>
+              {[...b.intro, ...b.sideA].map((t) => (
+                <p key={t.slice(0, 24)}>{t}</p>
+              ))}
+            </div>
+            <div className="relative overflow-hidden" style={{ marginTop: u(30), height: u(240) }}>
+              <Image src={b.sideAImage} alt="" fill sizes="92vw" className="object-cover" />
+            </div>
+            <p className="font-display font-black uppercase" style={{ marginTop: u(40), fontSize: u(34), lineHeight: 0.8, letterSpacing: u(-0.34) }}>
+              “{b.quote}”
+            </p>
+            <p className="text-right font-mono" style={{ marginTop: u(12), fontSize: u(14) }}>
+              • {b.quoteBy}
+            </p>
+            <div className="relative overflow-hidden" style={{ marginTop: u(30), height: u(240) }}>
+              <Image src={b.sideBImage} alt="" fill sizes="92vw" className="object-cover" />
+            </div>
+            <div className="font-mono" style={{ marginTop: u(30), fontSize: u(14), lineHeight: 1.4, display: "flex", flexDirection: "column", gap: u(19.6) }}>
+              {[...b.sideB, b.closing].map((t) => (
+                <p key={t.slice(0, 24)}>{t}</p>
+              ))}
+            </div>
+            <h2 className="font-heading normal-case" style={{ marginTop: u(60), fontSize: u(90), lineHeight: 0.9, transform: "rotate(-4.87deg)" }}>
+              More stuff
+            </h2>
+            <div className="flex flex-col" style={{ marginTop: u(30), gap: u(50) }}>
+              {more.map((p) => (
+                <PostCard key={p.slug} post={p} mobile />
+              ))}
+            </div>
           </div>
-        </Reveal>
+        </Canvas>
       </div>
     </article>
   );

@@ -1,249 +1,325 @@
 import type { Metadata } from "next";
-import ArrowLink from "@/components/ui/ArrowLink";
-import Placeholder from "@/components/ui/Placeholder";
-import Reveal from "@/components/ui/Reveal";
+import Image from "next/image";
+import { ArrowCta, Canvas, Pic, Rise, T } from "@/components/ui/canvas";
 import CtaBand from "@/components/sections/CtaBand";
+import { u } from "@/lib/u";
 
 export const metadata: Metadata = {
   title: "Succulent | Succulent Spirits & Co.",
   description: "Importers. Purveyors. Tastemakers. The story behind Succulent Spirits & Co.",
 };
 
-const mono = "font-mono text-[12px] leading-[1.35] md:text-[13px]";
-const script = "font-heading normal-case leading-[0.95] text-[clamp(56px,9vw,130px)]";
-const wrap = "mx-auto max-w-[1512px] px-6 md:px-10 xl:px-16";
+const CREAM = "#E8E2D4";
+
+/* Copy is transcribed from the approved 1512px frame ("Succulent / 1512px / 14 inch"). */
+const copy = {
+  drives: "To carry agave, in all its expressions, into Europe’s tables, bars, and ways of gathering.",
+  mexico: "Mexico. Agave.",
+  inspired: "Spirits inspired by land and hands.\nA European love for heritage, craft,\nand savoring The Good Stuff.",
+  moment: "Agave was finding its moment.\nWe chose to go deeper.",
+  beyond:
+    "Beyond the surface.\nBeyond the obvious.\n\nThe Mexican art of coming together.\nAround a table. Over a glass.\nSharing stories, laughter, and the pleasure of being together.",
+  curation: "Careful curation.\nRicher stories.\nCultural depth — back in the glass.",
+  built: "So we built something different. Succulent Spirits & Co.",
+  across:
+    "Across Europe, we import and distribute our spirits, working closely with bars, restaurants, hotels, and liquor stores guided by taste.",
+  lives: "Our portfolio lives through our partners.\nOn curated shelves, within spaces where \ntaste is shared.",
+  relationships:
+    "We build relationships over time.\nWith those who see spirits not just as \nproducts, but as expressions of place and craft.\n\n\nA community.\nInterconnected.\nEvolving.",
+  carried: "Carried by those who pour, serve,\nand return to The Good Stuff.",
+  partners:
+    "We work closely with our partners to build thoughtful agave spirits’ portfolios — balanced across profiles, occasions, and ways of drinking.",
+  mixology:
+    "From mixology to sipping, we help define coherent selections, bold, adventurous, contemporary and relevant to their audience.",
+  bottle: "Beyond the bottle, we curate moments around agave.\n\nMASTERCLASSES.\nBLIND TASTINGS.\nAGAVE CLUBS.",
+  experiences: "Experiences that expand understanding, nurture appreciation on an authentic level.",
+  activations:
+    "We work closely with the brands we represent, creating tailored activations that introduce them to the European hospitality and spirits community.",
+  producers: "Producers and founders regularly join us in Europe, opening space for\ndirect exchange.",
+  suppers: "Masterclasses. Suppers.\nSocial gatherings.",
+  encounters:
+    "Encounters that strengthen relationships and build presence.\n\n\nIn collaboration with institutional and cultural partners, including the Mexican Consulate in The Hague and Instituto Cervantes in Utrecht.",
+  grow: "Helping agave brands grow within new cultural contexts.",
+};
+
+const believe = {
+  title: "We believe in doing things together",
+  a: "In collaboration over competition.",
+  b: "In respecting where things come from.\nLand.\nMakers.\nCultures.",
+  c: "We value diversity in every sense.\nOf thought.\nOf people.\nOf expression.",
+  d: "What we build is a community.\nOf discerning drinkers, bartenders, makers, and partners.",
+  e: "Connected by craft.\nBy curiosity.\nBy a shared appreciation for The Good Stuff!",
+};
+
+/* ───────── Desktop (1512px frame). Figma y has 800 subtracted: the header owns 0–800. ───────── */
+function Desktop() {
+  return (
+    <Canvas w={1512} h={5765}>
+      {/* What drives us forward? */}
+      <T as="h2" x={129} y={263.5} w={617} fs={100} ls={-1} lh={0.8} f="display">
+        What drives us forward?
+      </T>
+      <T x={257} y={478.5} w={489}>{copy.drives}</T>
+      <Pic src="/images/succulent/drives.webp" x={816} y={100} w={568} h={585} pos="center bottom" />
+
+      {/* Our Story */}
+      <T as="h2" x={256} y={785} w={1002} fs={130} ls={-1.3} lh={0.8} ta="center" f="display">
+        Our Story
+      </T>
+      <T x={303} y={917} w={905} fs={100} lh={0.9} f="script" rot={-2.79}>
+        It began with a shared passion.
+      </T>
+      <Pic src="/images/succulent/story.webp" x={129} y={1099.4} w={702} h={624} pos="center bottom" />
+      <T x={896} y={1099.4} w={489} scrub>{copy.mexico}</T>
+      <T x={896} y={1171.4} w={489} scrub>{copy.inspired}</T>
+      <T x={896} y={1287.4} w={489} ta="right" scrub>{copy.moment}</T>
+      <T x={896} y={1381.4} w={489} scrub>{copy.beyond}</T>
+      <T x={896} y={1563} w={421} scrub>{copy.curation}</T>
+      <T x={1025} y={1679} w={360} scrub>{copy.built}</T>
+
+      {/* Purveyors */}
+      <T as="h2" x={122.5} y={1773.7} w={1004.6} fs={280} lh={0.9} f="script" rot={-2.79}>
+        Purveyors
+      </T>
+      <Pic src="/images/succulent/purveyors.webp" x={255} y={2024.5} w={447} h={580} />
+      <T x={763} y={2008.5} w={621}>{copy.across}</T>
+      <T x={895} y={2124.5} w={489} ta="right">{copy.lives}</T>
+      <T x={763} y={2240.5} w={619}>{copy.relationships}</T>
+      <T x={893} y={2466.5} w={489} ta="right">{copy.carried}</T>
+      <ArrowCta href="/contact" label="Work with Succulent" x={1024} y={2580.5} />
+
+      {/* Curators */}
+      <T as="h2" x={253.5} y={2732.8} w={1004.6} fs={280} lh={0.9} ta="center" f="script" rot={-2.79}>
+        Curators
+      </T>
+      <Pic src="/images/succulent/curators.webp" x={819} y={2906.5} w={566} h={734} />
+      <T x={128} y={3009.5} w={621} ta="right">{copy.partners}</T>
+      <T x={131} y={3125.5} w={489}>{copy.mixology}</T>
+      <T x={131} y={3241.5} w={619}>{copy.bottle}</T>
+      <T x={258} y={3401.5} w={489} ta="right">{copy.experiences}</T>
+      <ArrowCta href="/the-good-stuff" label="Discover The Good Stuff" x={128} y={3536.5} />
+
+      {/* Brand builders */}
+      <T as="h2" x={131.5} y={3782.3} w={1248.6} fs={280} lh={0.9} ta="right" f="script" rot={-2.79}>
+        Brand builders
+      </T>
+      <Pic src="/images/succulent/builders.webp" x={126} y={4006} w={566} h={734} />
+      <T x={827} y={4075} w={489}>{copy.activations}</T>
+      <T x={953} y={4213} w={431} ta="right">{copy.producers}</T>
+      <T x={952} y={4329} w={432} ta="right">{copy.suppers}</T>
+      <T x={827} y={4423} w={491}>{copy.encounters}</T>
+      <T x={952} y={4649} w={432} ta="right">{copy.grow}</T>
+
+      {/* We believe in doing things together */}
+      <div
+        className="absolute flex flex-col items-center text-center"
+        style={{ left: u(129), top: u(4852), width: u(1256), gap: u(70) }}
+      >
+        <Rise>
+          <h2 className="font-display font-black uppercase" style={{ width: u(1002), fontSize: u(100), lineHeight: 0.8, letterSpacing: u(-1) }}>
+            {believe.title}
+          </h2>
+        </Rise>
+        <Rise>
+          <div className="flex flex-col items-center font-mono whitespace-pre-wrap" style={{ gap: u(65), fontSize: u(18), lineHeight: 1.2, width: u(373) }}>
+            <p>{believe.a}</p>
+            <p>{believe.b}</p>
+            <p>{believe.c}</p>
+          </div>
+        </Rise>
+        <Rise>
+          <p className="font-mono whitespace-pre-wrap" style={{ width: u(489), fontSize: u(18), lineHeight: 1.2 }}>
+            {believe.d}
+          </p>
+        </Rise>
+        <Rise>
+          <p className="font-mono whitespace-pre-wrap" style={{ width: u(489), fontSize: u(18), lineHeight: 1.2 }}>
+            {believe.e}
+          </p>
+        </Rise>
+      </div>
+    </Canvas>
+  );
+}
+
+/* ───────── Mobile: not designed in Figma, adapted from the Home mobile type scale (14px / 1.4). ───────── */
+function Script({ children, align = "left" }: { children: string; align?: "left" | "right" | "center" }) {
+  return (
+    <Rise>
+      <h2
+        className="font-heading normal-case"
+        style={{ fontSize: u(80), lineHeight: 0.9, textAlign: align, transform: "rotate(-2.79deg)", margin: `${u(40)} 0 ${u(24)}` }}
+      >
+        {children}
+      </h2>
+    </Rise>
+  );
+}
+
+function P({ children, right, w = 260, mt = 24 }: { children: string; right?: boolean; w?: number; mt?: number }) {
+  return (
+    <Rise>
+      <p
+        className="whitespace-pre-wrap font-mono"
+        style={{
+          width: u(w),
+          marginTop: u(mt),
+          marginLeft: right ? "auto" : 0,
+          textAlign: right ? "right" : "left",
+          fontSize: u(14),
+          lineHeight: 1.4,
+        }}
+      >
+        {children}
+      </p>
+    </Rise>
+  );
+}
+
+function Photo({ src, h, pos = "center" }: { src: string; h: number; pos?: string }) {
+  return (
+    <Rise>
+      <div className="relative overflow-hidden" style={{ height: u(h), marginTop: u(30) }}>
+        <Image src={src} alt="" fill sizes="(max-width: 560px) 92vw, 520px" className="object-cover" style={{ objectPosition: pos }} />
+      </div>
+    </Rise>
+  );
+}
+
+function Mobile() {
+  return (
+    <Canvas w={393} maxW={560}>
+      <div style={{ padding: `${u(70)} ${u(33)} ${u(70)}` }}>
+        <Rise>
+          <h2 className="font-display font-black uppercase" style={{ fontSize: u(50), lineHeight: 0.8, letterSpacing: u(-0.5) }}>
+            What drives us forward?
+          </h2>
+        </Rise>
+        <P>{copy.drives}</P>
+        <Photo src="/images/succulent/drives.webp" h={337} pos="center bottom" />
+
+        <div style={{ marginTop: u(90) }}>
+          <Rise>
+            <h2 className="text-center font-display font-black uppercase" style={{ fontSize: u(50), lineHeight: 0.8, letterSpacing: u(-0.5) }}>
+              Our Story
+            </h2>
+          </Rise>
+          <Rise>
+            <p
+              className="text-center font-heading normal-case"
+              style={{ fontSize: u(50), lineHeight: 0.9, transform: "rotate(-2.79deg)", margin: `${u(14)} 0 ${u(10)}` }}
+            >
+              It began with a shared passion.
+            </p>
+          </Rise>
+        </div>
+        <Photo src="/images/succulent/story.webp" h={290} pos="center bottom" />
+        <P mt={30}>{copy.mexico}</P>
+        <P>{copy.inspired}</P>
+        <P right>{copy.moment}</P>
+        <P>{copy.beyond}</P>
+        <P>{copy.curation}</P>
+        <P right>{copy.built}</P>
+
+        <Script>Purveyors</Script>
+        <P mt={0}>{copy.across}</P>
+        <P right>{copy.lives}</P>
+        <P>{copy.relationships}</P>
+        <Photo src="/images/succulent/purveyors.webp" h={420} />
+        <P right>{copy.carried}</P>
+        <div className="flex justify-center" style={{ marginTop: u(30), position: "relative", height: u(30) }}>
+          <ArrowCta href="/contact" label="Work with Succulent" cx={163.5} y={0} fs={14} canvasW={327} />
+        </div>
+
+        <Script align="right">Curators</Script>
+        <P right mt={0} w={327}>{copy.partners}</P>
+        <P w={260}>{copy.mixology}</P>
+        <Photo src="/images/succulent/curators.webp" h={420} />
+        <P>{copy.bottle}</P>
+        <P right>{copy.experiences}</P>
+        <div className="relative" style={{ marginTop: u(30), height: u(30) }}>
+          <ArrowCta href="/the-good-stuff" label="Discover The Good Stuff" cx={163.5} y={0} fs={14} canvasW={327} />
+        </div>
+
+        <Script>Brand builders</Script>
+        <Photo src="/images/succulent/builders.webp" h={420} />
+        <P>{copy.activations}</P>
+        <P right>{copy.producers}</P>
+        <P right>{copy.suppers}</P>
+        <P>{copy.encounters}</P>
+        <P right>{copy.grow}</P>
+
+        <Rise>
+          <h2
+            className="text-center font-display font-black uppercase"
+            style={{ marginTop: u(80), fontSize: u(50), lineHeight: 0.8, letterSpacing: u(-0.5) }}
+          >
+            {believe.title}
+          </h2>
+        </Rise>
+        <div className="flex flex-col items-center text-center" style={{ marginTop: u(40), gap: u(40) }}>
+          {[believe.a, believe.b, believe.c, believe.d, believe.e].map((t) => (
+            <Rise key={t}>
+              <p className="whitespace-pre-wrap font-mono" style={{ width: u(260), fontSize: u(14), lineHeight: 1.4 }}>
+                {t}
+              </p>
+            </Rise>
+          ))}
+        </div>
+      </div>
+    </Canvas>
+  );
+}
 
 export default function SucculentPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative isolate flex min-h-[560px] h-[80svh] items-center justify-center overflow-hidden bg-brand-green text-brand-cream">
-        <Placeholder tone="dark" aspect="" className="absolute inset-0 -z-10 h-full" />
-        <div className="absolute inset-0 -z-10 bg-brand-green/60" />
-        <div className="px-6 text-center">
-          <h1 className="font-display text-[clamp(44px,8.5vw,128px)] font-black uppercase leading-[0.86] tracking-[-0.01em]">
-            Importers
-            <br />
-            Purveyors
-            <br />
-            Tastemakers
-          </h1>
-          <p className="mx-auto mt-8 max-w-[420px] font-mono text-[11px] leading-[1.35] md:text-[13px]">
-            A portfolio grounded in origin, character, and the people behind each bottle.
-          </p>
+      {/* Header: photograph with the three-word headline (1512x800) */}
+      <section className="relative isolate overflow-hidden bg-brand-black text-brand-cream">
+        <Image src="/images/succulent/header.webp" alt="" fill priority sizes="100vw" className="-z-20 object-cover" />
+        <div className="absolute inset-0 -z-10 bg-black/40" />
+        <div className="hidden lg:block">
+          <Canvas w={1512} h={800}>
+            <T as="h1" x={404} y={265} w={704} fs={110} ls={-1.1} lh={0.8} ta="center" f="display" c={CREAM} reveal={false}>
+              {"Importers\nPurveyors Tastemakers"}
+            </T>
+            <T x={447} y={574} w={566} c={CREAM} delay={0.4}>
+              A portfolio grounded in origin, character,
+            </T>
+            <T x={499} y={611} w={566} ta="right" c={CREAM} delay={0.4}>
+              and the people behind each bottle.
+            </T>
+          </Canvas>
+        </div>
+        <div className="lg:hidden">
+          <Canvas w={393} h={673} maxW={560}>
+            <T as="h1" x={33} y={190} w={327} fs={50} ls={-0.5} lh={0.8} ta="center" f="display" c={CREAM} reveal={false}>
+              {"Importers\nPurveyors\nTastemakers"}
+            </T>
+            <T x={46} y={440} w={301} fs={14} lh={1.4} ta="center" c={CREAM} delay={0.4}>
+              A portfolio grounded in origin, character, and the people behind each bottle.
+            </T>
+          </Canvas>
         </div>
       </section>
 
       <div className="bg-brand-cream text-brand-black">
-        {/* What drives us */}
-        <section className={`${wrap} grid items-center gap-10 py-16 md:grid-cols-2 md:py-28`}>
-          <Reveal>
-            <h2 className="text-[clamp(40px,6.5vw,92px)] font-black leading-[0.88]">
-              What drives
-              <br />
-              us forward?
-            </h2>
-            <p className={`${mono} mt-6 max-w-[300px]`}>
-              To carry agave, in all its expressions, into Europe’s tables, bars, and ways of gathering.
-            </p>
-          </Reveal>
-          <Reveal delay={0.1} className="md:justify-self-end md:w-[78%]">
-            <Placeholder aspect="aspect-[4/5]" label="Gathering" />
-          </Reveal>
-        </section>
-
-        {/* Our story */}
-        <section className={`${wrap} pb-16 md:pb-28`}>
-          <Reveal className="text-center">
-            <h2 className="text-[clamp(40px,6.5vw,92px)] font-black leading-[0.88]">Our Story</h2>
-            <p className="font-heading text-[clamp(26px,3.6vw,54px)] normal-case leading-[1.1]">
-              It began with a shared passion.
-            </p>
-          </Reveal>
-          <div className="mt-12 grid gap-10 md:grid-cols-[minmax(0,420px)_1fr] md:gap-20">
-            <Reveal>
-              <Placeholder aspect="aspect-[4/5]" label="Jimador" />
-            </Reveal>
-            <Reveal delay={0.1} className={`${mono} flex flex-col gap-6 md:max-w-[460px]`}>
-              <p>Mexico. Agave.</p>
-              <p>
-                Spirits inspired by land and hands.
-                <br />A European love for heritage, craft, and savoring The Good Stuff.
-              </p>
-              <p className="text-right">
-                Agave was finding its moment
-                <br />
-                we chose to go deeper.
-              </p>
-              <p>
-                Beyond the surface.
-                <br />
-                Beyond the obvious.
-              </p>
-              <p>
-                The Mexican art of coming together. Around a table. Over a glass. Sharing stories, laughter, and the
-                pleasure of being together.
-              </p>
-              <p>
-                Careful curation.
-                <br />
-                Richer stories.
-                <br />
-                Cultural depth – back in the glass.
-              </p>
-              <p className="text-right">
-                So we built something different.
-                <br />
-                Succulent Spirits &amp; Co.
-              </p>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* Purveyors */}
-        <section className={`${wrap} pb-16 md:pb-28`}>
-          <Reveal>
-            <h2 className={script}>Purveyors</h2>
-          </Reveal>
-          <div className="mt-6 grid gap-10 md:grid-cols-[minmax(0,340px)_1fr] md:gap-16">
-            <Reveal>
-              <Placeholder aspect="aspect-[3/4]" label="Bartender" />
-            </Reveal>
-            <Reveal delay={0.1} className={`${mono} flex flex-col gap-6 md:max-w-[480px]`}>
-              <p>
-                Across Europe, we import and distribute our spirits, working closely with bars, restaurants, hotels,
-                and liquor stores guided by taste.
-              </p>
-              <p className="text-right">
-                Our portfolio lives through our partners. On curated shelves, within spaces where taste is hard.
-              </p>
-              <p>
-                We build relationships over time. With those who see spirits not just as products, but as expressions
-                of place and craft.
-              </p>
-              <p>
-                A community.
-                <br />
-                Interconnected.
-                <br />
-                Evolving.
-              </p>
-              <p className="text-right">Carried by those who pour, serve, and return to The Good Stuff.</p>
-              <div className="flex justify-end">
-                <ArrowLink href="/contact">Work with Succulent</ArrowLink>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* Curators */}
-        <section className={`${wrap} pb-16 md:pb-28`}>
-          <Reveal>
-            <h2 className={script}>Curators</h2>
-          </Reveal>
-          <div className="mt-6 grid gap-10 md:grid-cols-[1fr_minmax(0,340px)] md:gap-16">
-            <Reveal className={`${mono} flex flex-col gap-6 md:max-w-[480px]`}>
-              <p>
-                We work closely with our partners to build thoughtful agave spirits’ portfolios – balanced across
-                profiles, occasions, and ways of drinking.
-              </p>
-              <p>
-                From mixology to sipping, we help define coherent selections, bold, adventurous, contemporary and
-                relevant to their audience.
-              </p>
-              <p>Beyond the bottle, we curate moments around agave.</p>
-              <p>
-                MASTERCLASSES.
-                <br />
-                BLIND TASTINGS.
-                <br />
-                AGAVE CLUBS.
-              </p>
-              <p className="text-right">
-                Experiences that expand understanding, nurture appreciation on an authentic level.
-              </p>
-              <ArrowLink href="/the-good-stuff">Discover The Good Stuff</ArrowLink>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <Placeholder aspect="aspect-[3/4]" label="Cocktail" />
-            </Reveal>
-          </div>
-        </section>
-
-        {/* Brand builders */}
-        <section className={`${wrap} pb-16 md:pb-28`}>
-          <Reveal>
-            <h2 className={script}>Brand builders</h2>
-          </Reveal>
-          <div className="mt-6 grid gap-10 md:grid-cols-[minmax(0,340px)_1fr] md:gap-16">
-            <Reveal>
-              <Placeholder aspect="aspect-[3/4]" label="Community" />
-            </Reveal>
-            <Reveal delay={0.1} className={`${mono} flex flex-col gap-6 md:max-w-[480px]`}>
-              <p>
-                We work closely with the brands we represent, creating tailored activations that introduce them to the
-                European hospitality and spirits community.
-              </p>
-              <p className="text-right">
-                Producers and founders regularly join us in Europe, opening space for direct exchange.
-              </p>
-              <p className="text-right">Masterclasses. Suppers. Social gatherings.</p>
-              <p>Encounters that strengthen relationships and build presence.</p>
-              <p>
-                In collaboration with institutional and cultural partners, including the Mexican Consulate in The Hague
-                and Instituto Cervantes in Utrecht.
-              </p>
-              <p className="text-right">Helping agave brands grow within new cultural contexts.</p>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* We believe */}
-        <section className={`${wrap} pb-20 text-center md:pb-32`}>
-          <Reveal>
-            <h2 className="mx-auto max-w-[900px] text-[clamp(34px,5.5vw,80px)] font-black leading-[0.9]">
-              We believe in doing things together
-            </h2>
-          </Reveal>
-          <Reveal delay={0.1} className={`${mono} mx-auto mt-10 flex max-w-[420px] flex-col gap-8`}>
-            <p>In collaboration over competition.</p>
-            <p>
-              In respecting where things come from:
-              <br />
-              Land.
-              <br />
-              Makers.
-              <br />
-              Cultures.
-            </p>
-            <p>
-              We value diversity in every sense.
-              <br />
-              Of thought.
-              <br />
-              Of people.
-              <br />
-              Of expression.
-            </p>
-            <p>
-              What we build is a community.
-              <br />
-              Of discerning drinkers, bartenders, makers, and partners.
-            </p>
-            <p>
-              Connected by craft.
-              <br />
-              By curiosity.
-              <br />
-              By a shared appreciation for The Good Stuff!
-            </p>
-          </Reveal>
-        </section>
+        <div className="hidden lg:block">
+          <Desktop />
+        </div>
+        <div className="lg:hidden">
+          <Mobile />
+        </div>
       </div>
 
       <CtaBand
-        headline="For those who care about what is in the glass – and what stands behind it."
-        aside="The Good Stuff speaks for itself."
+        image="/images/succulent/cta.webp"
+        texts={{
+          a: "For those who care about what is in the glass — and what stands behind it.",
+          b: "The Good Stuff speaks for itself.",
+        }}
+        desktop={{ a: { x: 127, y: 141, w: 363 }, b: { x: 1021, y: 341, w: 365 }, cta: { cx: 245, y: 433 } }}
+        mobile={{ a: { x: 33, y: 41, w: 261 }, b: { x: 100, y: 231, w: 260 }, cta: { cx: 197, y: 581 } }}
       />
     </>
   );
