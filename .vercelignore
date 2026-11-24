@@ -1,0 +1,7 @@
+Brand Fonts
+Video
+*.png
+!public/**/*.png
+!src/**/*.png
+public/videos/hero-bg.mp4
+.claude

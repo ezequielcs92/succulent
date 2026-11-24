@@ -101,7 +101,7 @@ const Hero = () => {
             <div className="hidden md:flex container mx-auto px-[var(--spacing-container-px)] relative z-20 h-full flex-col">
 
                 {/* Upper zone: title + mission text, vertically centered */}
-                <div className="flex-1 flex flex-col justify-center gap-[8vh] pt-[2vh]">
+                <div className="flex-1 flex flex-col justify-center gap-[8vh] pt-[12vh] lg:pt-[15vh]">
 
                     {/* Main Title */}
                     <motion.div
@@ -110,7 +110,7 @@ const Hero = () => {
                         transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
                         className="w-full text-center mt-[12vh]"
                     >
-                        <h1 className="text-brand-cream text-[48px] sm:text-[80px] md:text-[110px] lg:text-[120px] xl:text-[150px] font-display font-black tracking-[-0.02em] leading-[0.8] uppercase headlines-xl">
+                        <h1 className="text-brand-cream text-[48px] sm:text-[80px] md:text-[110px] lg:text-[110px] xl:text-[140px] font-display font-black tracking-[-0.02em] leading-[0.8] uppercase headlines-xl">
                             BUILDING A <br />
                             HOME FOR THE <br />
                             GOOD STUFF

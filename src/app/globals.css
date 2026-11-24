@@ -103,13 +103,12 @@
 
 @layer base {
 
-  html,
-  body {
-    overflow: hidden;
-    height: 100%;
+  html {
+    scroll-behavior: smooth;
   }
 
   body {
+    min-height: 100%;
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-mono);
@@ -155,12 +154,6 @@
     line-height: 0.9;
   }
 
-  p {
-    font-size: 25px;
-    line-height: 1;
-    letter-spacing: 0;
-  }
-
   .text-small {
     font-size: 14px;
     line-height: 1;
@@ -169,6 +162,41 @@
   * {
     @apply border-border outline-ring/50;
   }
+}
+
+/* ───────── Age gate ───────── */
+html[data-age-ok="1"] .age-gate {
+  display: none;
+}
+
+html:not([data-age-ok="1"]) body {
+  overflow: hidden;
+}
+
+/* ───────── Pixel-edged tags (Pour In tabs, age gate buttons) ───────── */
+.pixel-tag {
+  --px: 5px;
+  clip-path: polygon(
+    var(--px) 0,
+    calc(100% - var(--px)) 0,
+    calc(100% - var(--px)) var(--px),
+    100% var(--px),
+    100% calc(100% - var(--px)),
+    calc(100% - var(--px)) calc(100% - var(--px)),
+    calc(100% - var(--px)) 100%,
+    var(--px) 100%,
+    var(--px) calc(100% - var(--px)),
+    0 calc(100% - var(--px)),
+    0 var(--px),
+    var(--px) var(--px)
+  );
+}
+
+/* Symbol rendered with currentColor so it can sit on light or dark bands */
+.logo-mask {
+  background-color: currentColor;
+  -webkit-mask: url("/logo-symbol.png") center / contain no-repeat;
+  mask: url("/logo-symbol.png") center / contain no-repeat;
 }
 
 .text-stroke {
