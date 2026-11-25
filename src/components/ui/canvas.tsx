@@ -54,12 +54,14 @@ const fontClass = {
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-function Word({ word, i, n, progress }: { word: string; i: number; n: number; progress: MotionValue<number> }) {
+function Word({ word, i, n, progress, last }: { word: string; i: number; n: number; progress: MotionValue<number>; last: boolean }) {
   const start = i / n;
   const opacity = useTransform(progress, [start, Math.min(1, start + 1.5 / n)], [0.14, 1]);
   return (
     <>
-      <motion.span style={{ opacity }}>{word}</motion.span>{" "}
+      <motion.span style={{ opacity }}>{word}</motion.span>
+      {/* no trailing space at line end: it would push right-aligned lines one character left */}
+      {last ? null : " "}
     </>
   );
 }
@@ -77,7 +79,7 @@ function ScrubText({ text }: { text: string }) {
       {lines.map((words, li) => (
         <span key={li} className="block min-h-[1lh]">
           {words.map((w, wi) => (
-            <Word key={wi} word={w} i={starts[li] + wi} n={total} progress={scrollYProgress} />
+            <Word key={wi} word={w} i={starts[li] + wi} n={total} progress={scrollYProgress} last={wi === words.length - 1} />
           ))}
         </span>
       ))}
@@ -121,6 +123,8 @@ interface TProps {
   reveal?: boolean;
   /** Word-by-word reveal tied to scroll position (string children only). */
   scrub?: boolean;
+  /** Disable kerning (some Figma layers are set without it). */
+  noKern?: boolean;
   as?: ElementType;
   className?: string;
   children: ReactNode;
@@ -145,6 +149,7 @@ export function T({
   delay,
   reveal = true,
   scrub,
+  noKern,
   as: Tag = "div",
   className,
   children,
@@ -164,6 +169,7 @@ export function T({
             color: c,
             margin: 0,
             textDecoration: underline ? "underline" : undefined,
+            fontKerning: noKern ? "none" : undefined,
             textUnderlineOffset: underline ? "0.12em" : undefined,
           }}
         >
@@ -189,22 +195,26 @@ interface PicProps {
   reveal?: boolean;
   /** viewport share used to pick the right srcset */
   sizes?: string;
+  /** Figma crop: image height and top offset as % of the box (e.g. {h: 103.25, top: -3.19}) */
+  crop?: { h: number; top: number };
 }
 
-export function Pic({ src, x, y, w, h, alt = "", wash, pos = "center", priority, delay, reveal = true, sizes }: PicProps) {
+export function Pic({ src, x, y, w, h, alt = "", wash, pos = "center", priority, delay, reveal = true, sizes, crop }: PicProps) {
   return (
     <div style={{ position: "absolute", left: u(x), top: u(y), width: u(w), height: u(h) }}>
       <Rise delay={delay} on={reveal}>
         <div className="relative overflow-hidden" style={{ width: u(w), height: u(h) }}>
-          <Image
-            src={src}
-            alt={alt}
-            fill
-            priority={priority}
-            sizes={sizes ?? `${Math.min(100, Math.round((w / 1512) * 100) + 8)}vw`}
-            className="object-cover"
-            style={{ objectPosition: pos }}
-          />
+          <div className="absolute inset-x-0" style={crop ? { top: `${crop.top}%`, height: `${crop.h}%` } : { top: 0, bottom: 0 }}>
+            <Image
+              src={src}
+              alt={alt}
+              fill
+              priority={priority}
+              sizes={sizes ?? `${Math.min(100, Math.round((w / 1512) * 100) + 8)}vw`}
+              className="object-cover"
+              style={{ objectPosition: pos }}
+            />
+          </div>
           {wash && <div className="absolute inset-0" style={{ background: wash }} />}
         </div>
       </Rise>

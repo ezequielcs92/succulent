@@ -97,10 +97,10 @@ function Desktop() {
       <T x={131} y={3125.5} w={489}>{copy.mixology}</T>
       <T x={131} y={3241.5} w={619}>{copy.bottle}</T>
       <T x={258} y={3401.5} w={489} ta="right">{copy.experiences}</T>
-      <ArrowCta href="/the-good-stuff" label="Discover The Good Stuff" x={128} y={3536.5} />
+      <ArrowCta href="/the-good-stuff" label="Discover The Good Stuff" x={128} y={3514.5} />
 
       {/* Brand builders */}
-      <T as="h2" x={131.5} y={3782.3} w={1248.6} fs={280} lh={0.9} ta="right" f="script" rot={-2.79}>
+      <T as="h2" x={131.5} y={3782.3} w={1248.6} fs={280} ls={0.6} lh={0.9} ta="right" f="script" rot={-2.79}>
         Brand builders
       </T>
       <Pic src="/images/succulent/builders.webp" x={126} y={4006} w={566} h={734} />
@@ -128,7 +128,7 @@ function Desktop() {
           </div>
         </Rise>
         <Rise>
-          <p className="font-mono whitespace-pre-wrap" style={{ width: u(489), fontSize: u(18), lineHeight: 1.2 }}>
+          <p className="font-mono whitespace-pre-wrap" style={{ width: u(489), fontSize: u(18), lineHeight: 1.2, marginTop: u(4) }}>
             {believe.d}
           </p>
         </Rise>
@@ -318,6 +318,7 @@ export default function SucculentPage() {
           a: "For those who care about what is in the glass — and what stands behind it.",
           b: "The Good Stuff speaks for itself.",
         }}
+        h={622}
         desktop={{ a: { x: 127, y: 141, w: 363 }, b: { x: 1021, y: 341, w: 365 }, cta: { cx: 245, y: 433 } }}
         mobile={{ a: { x: 33, y: 41, w: 261 }, b: { x: 100, y: 231, w: 260 }, cta: { cx: 197, y: 581 } }}
       />

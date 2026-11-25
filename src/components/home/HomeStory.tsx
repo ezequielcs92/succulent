@@ -41,7 +41,7 @@ export default function HomeStory() {
           <Pic src="/images/home/portfolio-1.webp" x={686} y={1235} w={699} h={466} wash={PHOTO_WASH} />
           <T x={130} y={1331} w={489}>{copy.select}</T>
           <T x={129} y={1452} w={489} ta="right">{copy.collection}</T>
-          <Pic src="/images/home/portfolio-2.webp" x={130} y={1634} w={616} h={638} />
+          <Pic src="/images/home/portfolio-2.webp" x={130} y={1634} w={616} h={638} crop={{ h: 103.25, top: -3.19 }} />
           <T x={869} y={1887} w={516} ta="right">{copy.process}</T>
           <Pic src="/images/home/portfolio-3.webp" x={692} y={2201} w={693} h={487} />
           <T x={130} y={2335} w={494}>{copy.people}</T>
@@ -70,7 +70,7 @@ export default function HomeStory() {
           <T x={99} y={1347} w={261} fs={14} lh={1.4} ta="right">{copy.collection}</T>
           <Pic src="/images/home/portfolio-1.webp" x={-37} y={1437} w={397} h={265} wash={PHOTO_WASH} />
           <T x={99} y={1732} w={261} fs={14} lh={1.4} ta="right">{copy.process}</T>
-          <Pic src="/images/home/portfolio-2.webp" x={33} y={1902} w={406} h={420} />
+          <Pic src="/images/home/portfolio-2.webp" x={33} y={1902} w={406} h={420} crop={{ h: 103.25, top: -3.19 }} />
           <T x={33} y={2352} w={259} fs={14} lh={1.4}>{copy.people}</T>
           <T x={100} y={2482} w={260} fs={14} lh={1.4} ta="right">{copy.earns}</T>
           <Pic src="/images/home/portfolio-3.webp" x={-47} y={2572} w={407} h={286} />

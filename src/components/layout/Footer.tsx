@@ -87,8 +87,9 @@ const Footer = () => (
           </div>
         </div>
 
-        <div className="absolute flex flex-col" style={{ left: u(128), bottom: u(32.74), width: u(1256), gap: u(30) }}>
-          <p className="whitespace-nowrap font-display font-black uppercase" style={{ fontSize: u(95.5), lineHeight: 0.8, letterSpacing: u(-0.955) }}>
+        {/* bottom/gap tuned 1-2px against the Figma render (pixel diff) */}
+        <div className="absolute flex flex-col" style={{ left: u(128), bottom: u(31.74), width: u(1256), gap: u(30) }}>
+          <p className="whitespace-nowrap font-display font-black uppercase" style={{ fontSize: u(95.5), lineHeight: 0.8, letterSpacing: u(-0.955), marginBottom: u(-2) }}>
             Purveyors of the good stuff
           </p>
           <div className="flex items-center justify-between font-mono" style={{ fontSize: u(14), lineHeight: 1.2 }}>

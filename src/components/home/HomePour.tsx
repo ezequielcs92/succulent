@@ -115,7 +115,7 @@ export default function HomePour() {
         <Canvas w={1512}>
           <h2
             className="text-center font-display font-black uppercase"
-            style={{ fontSize: u(130), lineHeight: 0.8, letterSpacing: u(-1.3) }}
+            style={{ fontSize: u(130), lineHeight: 0.8, letterSpacing: u(-1.3), transform: `translateX(${u(-5.5)})` }}
           >
             Pour In
           </h2>
@@ -125,7 +125,7 @@ export default function HomePour() {
           <div style={{ marginTop: u(50.7) }}>
             <Grid category={active} mobile={false} />
           </div>
-          <div className="relative" style={{ height: u(48 + 100), marginTop: u(ctaGap) }}>
+          <div className="relative" style={{ height: u(48 + 105), marginTop: u(ctaGap) }}>
             <ArrowCta href="/the-good-stuff" label={current.exploreLabel} cx={756} y={0} />
           </div>
         </Canvas>

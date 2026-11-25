@@ -21,19 +21,21 @@ interface CtaBandProps {
   /** Desktop positions (x of left/right edge are Figma values) */
   desktop: { a: { x: number; y: number; w: number }; b?: { x: number; y: number; w: number }; c?: { x: number; y: number; w: number }; cta: { cx: number; y: number } };
   mobile: { a: { x: number; y: number; w: number }; b?: { x: number; y: number; w: number }; c?: { x: number; y: number; w: number }; cta: { cx: number; y: number } };
+  /** Desktop band height in Figma px (Home: the footer overlaps the 622px band by 3px) */
+  h?: number;
   /** Mobile band height in Figma px */
   mobileH?: number;
 }
 
 /** Full-bleed photo band with "Contact us", shown above the footer on Home and Succulent. */
-export default function CtaBand({ image, texts, tint = 0.1, desktop, mobile, mobileH = 652 }: CtaBandProps) {
+export default function CtaBand({ image, texts, tint = 0.1, desktop, mobile, h = 619, mobileH = 652 }: CtaBandProps) {
   return (
     <section className="relative isolate overflow-hidden bg-brand-green text-brand-cream">
       <Image src={image} alt="" fill sizes="100vw" className="-z-20 object-cover" />
       <div className="absolute inset-0 -z-10 bg-black" style={{ opacity: tint }} />
 
       <div className="hidden lg:block">
-        <Canvas w={1512} h={622}>
+        <Canvas w={1512} h={h}>
           <T x={desktop.a.x} y={desktop.a.y} w={desktop.a.w} c={CREAM}>{texts.a}</T>
           {texts.b && desktop.b && (
             <T x={desktop.b.x} y={desktop.b.y} w={desktop.b.w} ta="right" c={CREAM}>{texts.b}</T>

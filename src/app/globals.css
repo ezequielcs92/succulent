@@ -45,6 +45,10 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+  /* measured against Figma renders: glyphs sit ~1px lower at 18px than with the raw hhea metrics */
+  ascent-override: 106.1%;
+  descent-override: 39%;
+  line-gap-override: 0%;
 }
 
 @font-face {
