@@ -120,12 +120,15 @@ const Footer = () => (
 
         <div className="absolute flex flex-col items-center text-center" style={{ left: u(19), top: u(100), width: u(356), gap: u(40) }}>
           <div className="flex flex-col items-center font-mono" style={{ gap: u(25), width: u(325) }}>
-            <div className="flex flex-col items-center" style={{ gap: u(20) }}>
+            {/* Figma: fixed 238px block, links start 47px below the MENU label */}
+            <div className="flex w-full flex-col items-center" style={{ height: u(238) }}>
               <p className="uppercase" style={{ fontSize: u(18), lineHeight: 1.2 }}>
                 Menu
               </p>
-              <MenuList items={menuA} fs={14} />
-              <MenuList items={menuB} fs={14} extra={<Instagram />} />
+              <div className="flex flex-col items-center" style={{ marginTop: u(47 - 21.6), gap: u(20) }}>
+                <MenuList items={menuA} fs={14} />
+                <MenuList items={menuB} fs={14} extra={<Instagram />} />
+              </div>
             </div>
             <div className="flex flex-col items-center" style={{ gap: u(25) }}>
               <p className="uppercase" style={{ fontSize: u(18), lineHeight: 1.2 }}>
