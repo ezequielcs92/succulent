@@ -197,9 +197,11 @@ interface PicProps {
   sizes?: string;
   /** Figma crop: image height and top offset as % of the box (e.g. {h: 103.25, top: -3.19}) */
   crop?: { h: number; top: number };
+  /** Looping muted video shown over `src` (which doubles as its poster), as the Figma layer is a video. */
+  video?: string;
 }
 
-export function Pic({ src, x, y, w, h, alt = "", wash, pos = "center", priority, delay, reveal = true, sizes, crop }: PicProps) {
+export function Pic({ src, x, y, w, h, alt = "", wash, pos = "center", priority, delay, reveal = true, sizes, crop, video }: PicProps) {
   return (
     <div style={{ position: "absolute", left: u(x), top: u(y), width: u(w), height: u(h) }}>
       <Rise delay={delay} on={reveal}>
@@ -214,6 +216,21 @@ export function Pic({ src, x, y, w, h, alt = "", wash, pos = "center", priority,
               className="object-cover"
               style={{ objectPosition: pos }}
             />
+            {video && (
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                poster={src}
+                aria-hidden
+                className="absolute inset-0 h-full w-full object-cover"
+                style={{ objectPosition: pos }}
+              >
+                <source src={video} type="video/mp4" />
+              </video>
+            )}
           </div>
           {wash && <div className="absolute inset-0" style={{ background: wash }} />}
         </div>

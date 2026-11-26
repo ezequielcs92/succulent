@@ -23,7 +23,7 @@ export default function HomeBegins() {
           <T x={258} y={420} w={431} ta="right">{copy.cooked}</T>
           <T x={257} y={541} w={432} ta="right">{copy.ferment}</T>
           <T x={130} y={684} w={491}>{copy.nature}</T>
-          <Pic src="/images/home/it-begins.webp" alt="" x={767} y={86.5} w={618} h={772} />
+          <Pic src="/images/home/it-begins.webp" video="/videos/it-begins.mp4" alt="" x={767} y={86.5} w={618} h={772} />
           <ArrowCta href="/agave-culture" label="Learn more about Agave Culture" cx={521} y={881} />
         </Canvas>
       </div>
@@ -40,7 +40,7 @@ export default function HomeBegins() {
           <T x={100} y={287} w={260} fs={14} lh={1.4} ta="right">{copy.cooked}</T>
           <T x={100} y={397} w={260} fs={14} lh={1.4} ta="right">{copy.ferment}</T>
           <T x={33} y={527} w={260} fs={14} lh={1.4}>{copy.nature}</T>
-          <Pic src="/images/home/it-begins.webp" x={-1} y={697} w={360} h={450} />
+          <Pic src="/images/home/it-begins.webp" video="/videos/it-begins.mp4" x={-1} y={697} w={360} h={450} />
           <ArrowCta href="/agave-culture" label="Learn more about Agave Culture" cx={197} y={1177} fs={14} canvasW={393} />
         </Canvas>
       </div>

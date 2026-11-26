@@ -13,7 +13,10 @@ export interface CtaTexts {
 }
 
 interface CtaBandProps {
+  /** Still frame: poster for `video`, or the whole background when there is no video. */
   image: string;
+  /** Looping muted background video (the Figma band is a video). */
+  video?: string;
   /** Desktop and mobile frames place the three lines at different spots. */
   texts: CtaTexts;
   /** Black overlay strength over the photograph. */
@@ -28,10 +31,15 @@ interface CtaBandProps {
 }
 
 /** Full-bleed photo band with "Contact us", shown above the footer on Home and Succulent. */
-export default function CtaBand({ image, texts, tint = 0.1, desktop, mobile, h = 619, mobileH = 652 }: CtaBandProps) {
+export default function CtaBand({ image, video, texts, tint = 0.1, desktop, mobile, h = 619, mobileH = 652 }: CtaBandProps) {
   return (
     <section className="relative isolate overflow-hidden bg-brand-green text-brand-cream">
       <Image src={image} alt="" fill sizes="100vw" className="-z-20 object-cover" />
+      {video && (
+        <video autoPlay loop muted playsInline preload="metadata" poster={image} aria-hidden className="absolute inset-0 -z-20 h-full w-full object-cover">
+          <source src={video} type="video/mp4" />
+        </video>
+      )}
       <div className="absolute inset-0 -z-10 bg-black" style={{ opacity: tint }} />
 
       <div className="hidden lg:block">

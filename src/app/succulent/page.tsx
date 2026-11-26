@@ -314,6 +314,7 @@ export default function SucculentPage() {
 
       <CtaBand
         image="/images/succulent/cta.webp"
+        video="/videos/succulent-cta.mp4"
         texts={{
           a: "For those who care about what is in the glass — and what stands behind it.",
           b: "The Good Stuff speaks for itself.",

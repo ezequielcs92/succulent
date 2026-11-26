@@ -13,6 +13,7 @@ export default function Home() {
       <HomeBegins />
       <CtaBand
         image="/images/home/cta.webp"
+        video="/videos/home-cta.mp4"
         texts={{
           a: "Looking to bring The Good Stuff into your selection?",
           b: "We work with partners across Europe who care about what they pour.",
