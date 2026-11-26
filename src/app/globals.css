@@ -188,7 +188,7 @@ html[data-age-ok="1"] .age-gate {
   display: none;
 }
 
-html:not([data-age-ok="1"]) body {
+html:not([data-age-ok="1"]) body:has(.age-gate) {
   overflow: hidden;
 }
 

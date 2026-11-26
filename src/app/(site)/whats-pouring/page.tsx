@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Canvas, Rise } from "@/components/ui/canvas";
 import PostCard from "@/components/sections/PostCard";
-import { formatPostDate, posts } from "@/data/posts";
+import { formatPostDate } from "@/data/posts";
+import { getPosts } from "@/lib/content";
 import { u } from "@/lib/u";
 
 export const metadata: Metadata = {
@@ -52,9 +53,9 @@ function Pagination({ page, total, fs }: { page: number; total: number; fs: numb
 
 export default async function WhatsPouringPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const { page: pageParam } = await searchParams;
-  const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
-  const featured = posts.find((p) => p.featured) ?? sorted[0];
-  const rest = sorted.filter((p) => p.slug !== featured.slug);
+  const sorted = await getPosts();
+  const featured = sorted.find((p) => p.featured) ?? sorted[0];
+  const rest = featured ? sorted.filter((p) => p.slug !== featured.slug) : [];
 
   const total = Math.max(1, Math.ceil(rest.length / PER_PAGE));
   const page = Math.min(Math.max(parseInt(pageParam ?? "1", 10) || 1, 1), total);
@@ -80,6 +81,7 @@ export default async function WhatsPouringPage({ searchParams }: { searchParams:
                   {INTRO}
                 </p>
               </div>
+              {featured && (
               <Rise>
                 <Link href={`/whats-pouring/${featured.slug}`} className="group flex items-center justify-center" style={{ width: u(1250), gap: u(50) }}>
                   <div className="relative shrink-0 overflow-hidden" style={{ width: u(805), height: u(492) }}>
@@ -100,6 +102,7 @@ export default async function WhatsPouringPage({ searchParams }: { searchParams:
                   </div>
                 </Link>
               </Rise>
+              )}
             </div>
 
             <div className="flex flex-col items-center" style={{ padding: `${u(70)} ${u(128)}` }}>
@@ -132,6 +135,7 @@ export default async function WhatsPouringPage({ searchParams }: { searchParams:
             <p className="font-mono" style={{ marginTop: u(30), width: u(260), fontSize: u(14), lineHeight: 1.4 }}>
               {INTRO}
             </p>
+            {featured && (
             <Rise>
               <Link href={`/whats-pouring/${featured.slug}`} className="group mt-[0px] block" style={{ marginTop: u(40) }}>
                 <div className="relative overflow-hidden" style={{ height: u(240) }}>
@@ -152,6 +156,7 @@ export default async function WhatsPouringPage({ searchParams }: { searchParams:
                 </p>
               </Link>
             </Rise>
+            )}
             <div className="flex flex-col" style={{ marginTop: u(60), gap: u(50) }}>
               {visible.map((p) => (
                 <Rise key={p.slug}>

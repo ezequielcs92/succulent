@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
-import AgeGate, { ageGateBootScript } from "@/components/AgeGate";
+import { ageGateBootScript } from "@/components/AgeGate";
 
 export const metadata: Metadata = {
   title: "Succulent Spirits & Co. | Purveyors of The Good Stuff",
@@ -27,12 +25,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: ageGateBootScript }} />
       </head>
-      <body className="antialiased selection:bg-brand-orange selection:text-brand-cream">
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
-        <AgeGate />
-      </body>
+      <body className="antialiased selection:bg-brand-orange selection:text-brand-cream">{children}</body>
     </html>
   );
 }

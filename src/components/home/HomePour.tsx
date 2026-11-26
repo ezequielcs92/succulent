@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { Canvas, ArrowCta } from "@/components/ui/canvas";
-import { categories, products, type Category } from "@/data/products";
+import { categories, type Category, type Product } from "@/data/products";
 import { u } from "@/lib/u";
 import { cn } from "@/lib/utils";
 
@@ -52,7 +52,7 @@ function Tab({
   );
 }
 
-function Grid({ category, mobile }: { category: Category; mobile: boolean }) {
+function Grid({ products, category, mobile }: { products: Product[]; category: Category; mobile: boolean }) {
   const items = products.filter((p) => p.category === category);
   const imgH = mobile ? 255 : 434;
   return (
@@ -88,7 +88,8 @@ function Grid({ category, mobile }: { category: Category; mobile: boolean }) {
 }
 
 /** "Pour In": category tabs + bottle grid (Mezcal, Tequila, Other Spirits). */
-export default function HomePour() {
+/** Products come from the admin panel (or src/data until Supabase is configured). */
+export default function HomePour({ products }: { products: Product[] }) {
   const [active, setActive] = useState<Category>("mezcal");
   const current = categories.find((c) => c.id === active)!;
   // The design leaves 5, 20 and 46px between the last row and the call to action.
@@ -123,7 +124,7 @@ export default function HomePour() {
             {tabs(false)}
           </div>
           <div style={{ marginTop: u(50.7) }}>
-            <Grid category={active} mobile={false} />
+            <Grid products={products} category={active} mobile={false} />
           </div>
           <div className="relative" style={{ height: u(48 + 105), marginTop: u(ctaGap) }}>
             <ArrowCta href="/the-good-stuff" label={current.exploreLabel} cx={756} y={0} />
@@ -144,7 +145,7 @@ export default function HomePour() {
             {tabs(true)[2]}
           </div>
           <div style={{ marginTop: u(30) }}>
-            <Grid category={active} mobile />
+            <Grid products={products} category={active} mobile />
           </div>
           <div className="relative" style={{ height: u(27.4 + 70), marginTop: u(39) }}>
             <ArrowCta href="/the-good-stuff" label={current.exploreLabel} cx={196.5} y={0} fs={14} canvasW={393} />

@@ -3,13 +3,18 @@ import HomeStory from "@/components/home/HomeStory";
 import HomePour from "@/components/home/HomePour";
 import HomeBegins from "@/components/home/HomeBegins";
 import CtaBand from "@/components/sections/CtaBand";
+import { getProducts } from "@/lib/content";
 
-export default function Home() {
+// refreshed on demand when the panel saves; the hour is only a safety net
+export const revalidate = 3600;
+
+export default async function Home() {
+  const products = await getProducts();
   return (
     <>
       <HomeHero />
       <HomeStory />
-      <HomePour />
+      <HomePour products={products} />
       <HomeBegins />
       <CtaBand
         image="/images/home/cta.webp"

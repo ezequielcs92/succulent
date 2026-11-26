@@ -3,21 +3,28 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Canvas, Rise } from "@/components/ui/canvas";
 import PostCard from "@/components/sections/PostCard";
-import { formatPostDate, posts } from "@/data/posts";
+import { formatPostDate } from "@/data/posts";
+import { getPost, getPosts } from "@/lib/content";
 import { u } from "@/lib/u";
 
-export function generateStaticParams() {
-  return posts.map((p) => ({ slug: p.slug }));
+// refreshed on demand when the panel saves; the hour is only a safety net
+export const revalidate = 3600;
+
+// posts published after the build render on first visit
+export async function generateStaticParams() {
+  return (await getPosts()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const post = posts.find((p) => p.slug === slug);
+  const post = await getPost(slug);
   if (!post) return {};
   return { title: `${post.title} | Succulent Spirits & Co.`, description: post.subtitle };
 }
 
+/** Body photos are optional in the panel: without one, the text next to it takes the full width. */
 function Photo({ src, h, stretch }: { src: string; h?: number; stretch?: boolean }) {
+  if (!src) return null;
   return (
     <div className="relative min-w-0 flex-1 overflow-hidden" style={{ height: h ? u(h) : undefined, alignSelf: stretch ? "stretch" : undefined }}>
       <Image src={src} alt="" fill sizes="50vw" className="object-cover" />
@@ -38,13 +45,10 @@ function Paras({ items, fs, lh }: { items: string[]; fs: number; lh: number }) {
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const post = posts.find((p) => p.slug === slug);
+  const post = await getPost(slug);
   if (!post) notFound();
 
-  const more = [...posts]
-    .filter((p) => p.slug !== post.slug)
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, 3);
+  const more = (await getPosts()).filter((p) => p.slug !== post.slug).slice(0, 3);
   const date = formatPostDate(post.date);
   const b = post.body;
 
@@ -89,16 +93,20 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                     <Photo src={b.sideAImage} stretch />
                   </div>
                 </Rise>
-                <Rise>
-                  <blockquote className="flex flex-col" style={{ gap: u(15) }}>
-                    <p className="font-display font-black uppercase" style={{ fontSize: u(64), lineHeight: 0.8, letterSpacing: u(-0.64) }}>
-                      “{b.quote}”
-                    </p>
-                    <footer className="font-mono" style={{ fontSize: u(18), lineHeight: 1.2, textAlign: "right" }}>
-                      <span style={{ marginRight: u(4) }}>•</span> {b.quoteBy}
-                    </footer>
-                  </blockquote>
-                </Rise>
+                {b.quote && (
+                  <Rise>
+                    <blockquote className="flex flex-col" style={{ gap: u(15) }}>
+                      <p className="font-display font-black uppercase" style={{ fontSize: u(64), lineHeight: 0.8, letterSpacing: u(-0.64) }}>
+                        “{b.quote}”
+                      </p>
+                      {b.quoteBy && (
+                        <footer className="font-mono" style={{ fontSize: u(18), lineHeight: 1.2, textAlign: "right" }}>
+                          <span style={{ marginRight: u(4) }}>•</span> {b.quoteBy}
+                        </footer>
+                      )}
+                    </blockquote>
+                  </Rise>
+                )}
                 <Rise>
                   <div className="flex" style={{ gap: u(15) }}>
                     <Photo src={b.sideBImage} stretch />
@@ -158,18 +166,26 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                 <p key={t.slice(0, 24)}>{t}</p>
               ))}
             </div>
-            <div className="relative overflow-hidden" style={{ marginTop: u(30), height: u(240) }}>
-              <Image src={b.sideAImage} alt="" fill sizes="92vw" className="object-cover" />
-            </div>
-            <p className="font-display font-black uppercase" style={{ marginTop: u(40), fontSize: u(34), lineHeight: 0.8, letterSpacing: u(-0.34) }}>
-              “{b.quote}”
-            </p>
-            <p className="text-right font-mono" style={{ marginTop: u(12), fontSize: u(14) }}>
-              • {b.quoteBy}
-            </p>
-            <div className="relative overflow-hidden" style={{ marginTop: u(30), height: u(240) }}>
-              <Image src={b.sideBImage} alt="" fill sizes="92vw" className="object-cover" />
-            </div>
+            {b.sideAImage && (
+              <div className="relative overflow-hidden" style={{ marginTop: u(30), height: u(240) }}>
+                <Image src={b.sideAImage} alt="" fill sizes="92vw" className="object-cover" />
+              </div>
+            )}
+            {b.quote && (
+              <p className="font-display font-black uppercase" style={{ marginTop: u(40), fontSize: u(34), lineHeight: 0.8, letterSpacing: u(-0.34) }}>
+                “{b.quote}”
+              </p>
+            )}
+            {b.quote && b.quoteBy && (
+              <p className="text-right font-mono" style={{ marginTop: u(12), fontSize: u(14) }}>
+                • {b.quoteBy}
+              </p>
+            )}
+            {b.sideBImage && (
+              <div className="relative overflow-hidden" style={{ marginTop: u(30), height: u(240) }}>
+                <Image src={b.sideBImage} alt="" fill sizes="92vw" className="object-cover" />
+              </div>
+            )}
             <div className="font-mono" style={{ marginTop: u(30), fontSize: u(14), lineHeight: 1.4, display: "flex", flexDirection: "column", gap: u(19.6) }}>
               {[...b.sideB, b.closing].map((t) => (
                 <p key={t.slice(0, 24)}>{t}</p>
