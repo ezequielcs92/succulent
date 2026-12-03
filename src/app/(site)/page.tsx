@@ -19,6 +19,8 @@ export default async function Home() {
       <CtaBand
         image="/images/home/cta.webp"
         video="/videos/home-cta.mp4"
+        // Figma lays a 40% black layer over this video so the copy reads (measured on its render)
+        tint={0.4}
         texts={{
           a: "Looking to bring The Good Stuff into your selection?",
           b: "We work with partners across Europe who care about what they pour.",

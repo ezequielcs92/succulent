@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { Canvas, ArrowCta } from "@/components/ui/canvas";
+import { Canvas, ArrowCta, Rise } from "@/components/ui/canvas";
 import { categories, type Category, type Product } from "@/data/products";
 import { u } from "@/lib/u";
 import { cn } from "@/lib/utils";
@@ -55,10 +55,10 @@ function Tab({
 function Grid({ products, category, mobile }: { products: Product[]; category: Category; mobile: boolean }) {
   const items = products.filter((p) => p.category === category);
   const imgH = mobile ? 255 : 434;
+  const cols = mobile ? 2 : 5;
   return (
     <div
       key={category}
-      className="animate-in fade-in duration-500"
       style={{
         display: "grid",
         gridTemplateColumns: mobile ? "repeat(2, minmax(0, 1fr))" : "repeat(5, minmax(0, 1fr))",
@@ -67,8 +67,9 @@ function Grid({ products, category, mobile }: { products: Product[]; category: C
         gridAutoRows: mobile ? undefined : u(526),
       }}
     >
-      {items.map((p) => (
-        <div key={p.name}>
+      {/* bottles rise one after another across each row; switching tabs replays it */}
+      {items.map((p, i) => (
+        <Rise key={p.name} delay={(i % cols) * 0.09} distance={90}>
           <div className="relative overflow-hidden" style={{ height: u(imgH) }}>
             <Image
               src={p.image}
@@ -81,7 +82,7 @@ function Grid({ products, category, mobile }: { products: Product[]; category: C
           <p className="font-mono" style={{ marginTop: u(15), fontSize: u(mobile ? 16 : 24), lineHeight: 1.2, maxWidth: u(mobile ? 186 : 235) }}>
             {p.name}
           </p>
-        </div>
+        </Rise>
       ))}
     </div>
   );

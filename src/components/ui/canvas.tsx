@@ -11,7 +11,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue, type Variants } from "framer-motion";
 import { useRef, type CSSProperties, type ElementType, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { u } from "@/lib/u";
@@ -87,17 +87,59 @@ function ScrubText({ text }: { text: string }) {
   );
 }
 
-export function Rise({ children, delay = 0, on = true }: { children: ReactNode; delay?: number; on?: boolean }) {
+/* Entrance motion, tuned after the designer's reference (studiobonded.com/studio): blocks slide up a
+   clear distance while fading in, instead of the barely visible 22px nudge of the first pass. */
+const RISE_PX = 64;
+const RISE_DURATION = 1.15;
+const VIEWPORT = { once: true, margin: "0px 0px -8% 0px" } as const;
+
+export function Rise({ children, delay = 0, on = true, distance = RISE_PX }: { children: ReactNode; delay?: number; on?: boolean; distance?: number }) {
+  const reduce = useReducedMotion();
   if (!on) return <>{children}</>;
   return (
     <motion.div
-      initial={{ opacity: 0, y: 22 }}
+      initial={{ opacity: 0, y: reduce ? 0 : distance }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -6% 0px" }}
-      transition={{ duration: 0.9, delay, ease }}
+      viewport={VIEWPORT}
+      transition={{ duration: reduce ? 0.4 : RISE_DURATION, delay, ease }}
     >
       {children}
     </motion.div>
+  );
+}
+
+const WORD_STAGGER = 0.08;
+
+const wordVariants: Variants = {
+  hidden: { opacity: 0, y: "0.55em" },
+  show: (d: number) => ({ opacity: 1, y: 0, transition: { duration: 0.95, delay: d, ease } }),
+};
+
+/**
+ * Headline that rises in word by word. Words become inline-blocks separated by the original
+ * whitespace (line breaks included), so wrapping and spacing match the static text exactly.
+ */
+function RiseWords({ text, delay = 0 }: { text: string; delay?: number }) {
+  const reduce = useReducedMotion();
+  const tokens = text.split(/(\s+)/);
+  const isWord = (t: string) => /\S/.test(t);
+  return (
+    <motion.span initial="hidden" whileInView="show" viewport={VIEWPORT}>
+      {tokens.map((t, k) =>
+        isWord(t) ? (
+          <motion.span
+            key={k}
+            className="inline-block"
+            variants={reduce ? undefined : wordVariants}
+            custom={delay + tokens.slice(0, k).filter(isWord).length * WORD_STAGGER}
+          >
+            {t}
+          </motion.span>
+        ) : (
+          t
+        ),
+      )}
+    </motion.span>
   );
 }
 
@@ -156,9 +198,11 @@ export function T({
 }: TProps) {
   const transform = [rot ? `rotate(${rot}deg)` : "", tf ?? ""].filter(Boolean).join(" ") || undefined;
   const scrubbed = scrub && typeof children === "string";
+  // display and script headlines rise word by word; body copy rises as one block
+  const byWord = reveal && !scrubbed && f !== "mono" && typeof children === "string";
   return (
     <div style={{ position: "absolute", left: u(x), top: u(y), width: w != null ? u(w) : undefined, transform }}>
-      <Rise delay={delay} on={reveal && !scrubbed}>
+      <Rise delay={delay} on={reveal && !scrubbed && !byWord}>
         <Tag
           className={cn(fontClass[f], "whitespace-pre-wrap", upper && "uppercase", nowrap && "whitespace-nowrap", className)}
           style={{
@@ -173,7 +217,7 @@ export function T({
             textUnderlineOffset: underline ? "0.12em" : undefined,
           }}
         >
-          {scrubbed ? <ScrubText text={children as string} /> : children}
+          {scrubbed ? <ScrubText text={children as string} /> : byWord ? <RiseWords text={children as string} delay={delay} /> : children}
         </Tag>
       </Rise>
     </div>
@@ -204,7 +248,8 @@ interface PicProps {
 export function Pic({ src, x, y, w, h, alt = "", wash, pos = "center", priority, delay, reveal = true, sizes, crop, video }: PicProps) {
   return (
     <div style={{ position: "absolute", left: u(x), top: u(y), width: u(w), height: u(h) }}>
-      <Rise delay={delay} on={reveal}>
+      {/* photos travel further than text, like the reference's image blocks */}
+      <Rise delay={delay} on={reveal} distance={110}>
         <div className="relative overflow-hidden" style={{ width: u(w), height: u(h) }}>
           <div className="absolute inset-x-0" style={crop ? { top: `${crop.top}%`, height: `${crop.h}%` } : { top: 0, bottom: 0 }}>
             <Image

@@ -63,42 +63,66 @@ function toPost(row: PostRow): Post {
   };
 }
 
+const sortedStaticPosts = () => [...staticPosts].sort((a, b) => b.date.localeCompare(a.date));
+
+/**
+ * If the database cannot be reached (a paused or deleted Supabase project, a network failure) the
+ * site serves the bundled content instead of failing: a 500 on What's Pouring or a broken build is
+ * worse than showing the launch content. Edits made in the panel are hidden until it is back.
+ */
+async function orFallback<T>(what: string, query: () => PromiseLike<{ data: unknown; error: { message: string } | null }>, ok: (data: unknown) => T, fallback: () => T): Promise<T> {
+  try {
+    const { data, error } = await query();
+    if (!error) return ok(data);
+    console.error(`[content] ${what}: ${error.message}; serving bundled content`);
+  } catch (e) {
+    console.error(`[content] ${what}: ${e instanceof Error ? e.message : e}; serving bundled content`);
+  }
+  return fallback();
+}
+
 /** Published posts, newest first. */
 export async function getPosts(): Promise<Post[]> {
-  if (!hasSupabaseEnv()) return [...staticPosts].sort((a, b) => b.date.localeCompare(a.date));
-  const { data, error } = await createPublicClient()
-    .from("posts")
-    .select(POST_COLUMNS)
-    .eq("published", true)
-    .order("published_on", { ascending: false })
-    .order("created_at", { ascending: false });
-  // Throwing keeps the last good page in the cache instead of publishing an empty blog.
-  if (error) throw new Error(`Could not load posts: ${error.message}`);
-  return (data as PostRow[]).map(toPost);
+  if (!hasSupabaseEnv()) return sortedStaticPosts();
+  return orFallback(
+    "posts",
+    () =>
+      createPublicClient()
+        .from("posts")
+        .select(POST_COLUMNS)
+        .eq("published", true)
+        .order("published_on", { ascending: false })
+        .order("created_at", { ascending: false }),
+    (data) => (data as PostRow[]).map(toPost),
+    sortedStaticPosts,
+  );
 }
 
 export async function getPost(slug: string): Promise<Post | null> {
-  if (!hasSupabaseEnv()) return staticPosts.find((p) => p.slug === slug) ?? null;
-  const { data, error } = await createPublicClient()
-    .from("posts")
-    .select(POST_COLUMNS)
-    .eq("published", true)
-    .eq("slug", slug)
-    .maybeSingle();
-  if (error) throw new Error(`Could not load post ${slug}: ${error.message}`);
-  return data ? toPost(data as PostRow) : null;
+  const local = () => staticPosts.find((p) => p.slug === slug) ?? null;
+  if (!hasSupabaseEnv()) return local();
+  return orFallback(
+    `post ${slug}`,
+    () => createPublicClient().from("posts").select(POST_COLUMNS).eq("published", true).eq("slug", slug).maybeSingle(),
+    (data) => (data ? toPost(data as PostRow) : null),
+    local,
+  );
 }
 
 /** Visible products with a photo, in the order set in the panel. */
 export async function getProducts(): Promise<Product[]> {
   if (!hasSupabaseEnv()) return staticProducts;
-  const { data, error } = await createPublicClient()
-    .from("products")
-    .select("name, category, image")
-    .eq("active", true)
-    .not("image", "is", null)
-    .order("position", { ascending: true })
-    .order("name", { ascending: true });
-  if (error) throw new Error(`Could not load products: ${error.message}`);
-  return data as Product[];
+  return orFallback(
+    "products",
+    () =>
+      createPublicClient()
+        .from("products")
+        .select("name, category, image")
+        .eq("active", true)
+        .not("image", "is", null)
+        .order("position", { ascending: true })
+        .order("name", { ascending: true }),
+    (data) => data as Product[],
+    () => staticProducts,
+  );
 }

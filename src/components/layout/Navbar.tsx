@@ -12,7 +12,10 @@ import { cn } from "@/lib/utils";
  * mobile follows the 393px frame (logo 160px + three-line menu icon).
  */
 const Navbar = () => {
-  const pathname = usePathname();
+  // ISR regenerations of the home page report "/index" instead of "/": without this the
+  // cream-on-video navbar falls back to black once the cached page is revalidated
+  const rawPath = usePathname();
+  const pathname = rawPath === "/index" ? "/" : rawPath;
   const [open, setOpen] = useState(false);
   const onDark = darkHeroRoutes.includes(pathname);
 

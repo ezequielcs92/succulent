@@ -24,14 +24,14 @@ export default function HomeHero() {
       {/* Desktop */}
       <div className="hidden lg:block">
         <Canvas w={1512} h={916}>
-          <T as="h1" x={209} y={259} w={1094} fs={150} ls={-1.5} lh={0.8} ta="center" f="display" c={CREAM} reveal={false}>
+          <T as="h1" x={209} y={259} w={1094} fs={150} ls={-1.5} lh={0.8} ta="center" f="display" c={CREAM} delay={0.15}>
             Purveyors of the good stuff
           </T>
-          <T x={982} y={658} w={402} c={CREAM} delay={0.5}>
+          <T x={982} y={658} w={402} c={CREAM} delay={0.7}>
             {"We are purveyors of\n\nseeking "}
             <GoodStuffLink />
           </T>
-          <T x={982} y={680} w={402} ta="right" c={CREAM} delay={0.5}>
+          <T x={982} y={680} w={402} ta="right" c={CREAM} delay={0.7}>
             Succulent Spirits for those
           </T>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -42,14 +42,14 @@ export default function HomeHero() {
       {/* Mobile */}
       <div className="lg:hidden">
         <Canvas w={393} h={673} maxW={560}>
-          <T as="h1" x={33} y={198} w={328} fs={62} ls={-0.62} lh={0.8} ta="center" f="display" c={CREAM} reveal={false}>
+          <T as="h1" x={33} y={198} w={328} fs={62} ls={-0.62} lh={0.8} ta="center" f="display" c={CREAM} delay={0.15}>
             {"Purveyors \nof the good stuff"}
           </T>
-          <T x={85} y={418} w={275} fs={14} lh={1.4} c={CREAM} delay={0.5}>
+          <T x={85} y={418} w={275} fs={14} lh={1.4} c={CREAM} delay={0.7}>
             {"We are purveyors of\n\nseeking "}
             <GoodStuffLink />
           </T>
-          <T x={85} y={439} w={275} fs={14} ta="right" c={CREAM} delay={0.5}>
+          <T x={85} y={439} w={275} fs={14} ta="right" c={CREAM} delay={0.7}>
             Succulent Spirits for those
           </T>
           {/* eslint-disable-next-line @next/next/no-img-element */}
