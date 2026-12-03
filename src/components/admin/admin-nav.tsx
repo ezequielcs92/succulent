@@ -20,10 +20,10 @@ const sections: { title: string; items: NavItem[] }[] = [
     items: [{ label: "Dashboard", href: "/admin", roles: ALL, Icon: IconDashboard }],
   },
   {
-    title: "Contenido",
+    title: "Content",
     items: [
-      { label: "What’s Pouring", href: "/admin/articulos", roles: ALL, Icon: IconArticle },
-      { label: "Productos", href: "/admin/productos", roles: ALL, Icon: IconBottle },
+      { label: "What’s Pouring", href: "/admin/posts", roles: ALL, Icon: IconArticle },
+      { label: "Products", href: "/admin/products", roles: ALL, Icon: IconBottle },
     ],
   },
 ];

@@ -16,12 +16,12 @@ export async function requireStaff() {
   if (!user) redirect("/admin/login");
 
   const { data: profile } = await supabase.from("profiles").select("full_name, role").eq("id", user.id).maybeSingle();
-  if (!profile) redirect("/admin/login?error=sin-acceso");
+  if (!profile) redirect("/admin/login?error=no-access");
 
   const staff: Staff = {
     id: user.id,
     email: user.email ?? "",
-    name: profile.full_name || user.email || "Usuario",
+    name: profile.full_name || user.email || "User",
     role: profile.role,
   };
   return { staff, supabase };

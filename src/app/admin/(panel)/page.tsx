@@ -67,11 +67,11 @@ export default async function AdminPage() {
 
   const alertas = [
     ...(publicados && !destacados
-      ? [{ texto: "Ningún artículo publicado está destacado: el listado usa el más nuevo", href: "/admin/articulos?estado=publicados", Icon: IconArticle }]
+      ? [{ texto: "No published article is featured: the listing leads with the newest", href: "/admin/posts?status=published", Icon: IconArticle }]
       : []),
-    ...(sinPortada ? [{ texto: `${plural(sinPortada, "artículo", "artículos")} sin foto de portada`, href: "/admin/articulos?estado=sin-portada", Icon: IconImage }] : []),
-    ...(sinFoto ? [{ texto: `${plural(sinFoto, "producto", "productos")} sin foto (no se muestran)`, href: "/admin/productos?estado=sin-foto", Icon: IconImage }] : []),
-    ...(ocultos ? [{ texto: `${plural(ocultos, "producto oculto", "productos ocultos")} en el sitio`, href: "/admin/productos?estado=ocultos", Icon: IconEyeOff }] : []),
+    ...(sinPortada ? [{ texto: `${plural(sinPortada, "article", "articles")} without a cover photo`, href: "/admin/posts?status=no-cover", Icon: IconImage }] : []),
+    ...(sinFoto ? [{ texto: `${plural(sinFoto, "product", "products")} without a photo (not shown)`, href: "/admin/products?status=no-photo", Icon: IconImage }] : []),
+    ...(ocultos ? [{ texto: `${plural(ocultos, "product", "products")} hidden from the site`, href: "/admin/products?status=hidden", Icon: IconEyeOff }] : []),
   ];
 
   return (
@@ -82,40 +82,40 @@ export default async function AdminPage() {
           <h1 className={pageTitle}>Dashboard</h1>
         </div>
         <p className="text-sm font-medium text-[#6E6A61]">
-          Actualizado {new Date().toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short", timeZone: "Europe/Amsterdam" })}
+          Updated {new Date().toLocaleString("en-GB", { dateStyle: "short", timeStyle: "short", timeZone: "Europe/Amsterdam" })}
         </p>
       </header>
 
       <section className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          title="Artículos publicados"
+          title="Published articles"
           value={publicados ?? 0}
-          detail="Visibles en What’s Pouring"
-          href="/admin/articulos?estado=publicados"
+          detail="Live on What’s Pouring"
+          href="/admin/posts?status=published"
           tone="bg-sky-50 text-sky-600"
           Icon={IconArticle}
         />
         <StatCard
-          title="Borradores"
+          title="Drafts"
           value={borradores ?? 0}
-          detail="Guardados sin publicar"
-          href="/admin/articulos?estado=borradores"
+          detail="Saved, not published"
+          href="/admin/posts?status=drafts"
           tone="bg-amber-50 text-amber-600"
           Icon={IconDraft}
         />
         <StatCard
-          title="Productos visibles"
+          title="Visible products"
           value={visibles ?? 0}
-          detail="En la sección “Pour In” del Home"
-          href="/admin/productos?estado=visibles"
+          detail="In the Home “Pour In” section"
+          href="/admin/products?status=visible"
           tone="bg-emerald-50 text-emerald-600"
           Icon={IconBottle}
         />
         <StatCard
-          title="Productos ocultos"
+          title="Hidden products"
           value={ocultos ?? 0}
-          detail="Guardados pero fuera del sitio"
-          href="/admin/productos?estado=ocultos"
+          detail="Saved but off the site"
+          href="/admin/products?status=hidden"
           tone="bg-[#FDF0EA] text-[#DE6439]"
           Icon={IconEyeOff}
         />
@@ -125,11 +125,11 @@ export default async function AdminPage() {
         <div className="rounded-3xl border border-[#1C1C1B]/8 bg-white p-7 shadow-[0_10px_30px_rgba(28,28,27,0.05)]">
           <div className="flex items-center justify-between gap-4">
             <h2 className="flex items-center gap-3 font-sans text-xl font-black normal-case text-[#1C1C1B]">
-              <IconBell className="size-6 text-amber-500" /> Borradores por terminar
+              <IconBell className="size-6 text-amber-500" /> Drafts in progress
             </h2>
             {pendientes?.length ? (
               <span className="rounded-full bg-[#FDECEC] px-3 py-1 text-xs font-bold text-[#C0392B]">
-                {plural(borradores ?? pendientes.length, "pendiente", "pendientes")}
+                {plural(borradores ?? pendientes.length, "pending", "pending")}
               </span>
             ) : null}
           </div>
@@ -139,7 +139,7 @@ export default async function AdminPage() {
               pendientes.map((post) => (
                 <Link
                   key={post.id}
-                  href={`/admin/articulos/${post.id}`}
+                  href={`/admin/posts/${post.id}`}
                   className="flex items-center justify-between gap-4 rounded-2xl bg-[#FAF8F3] p-4 transition hover:bg-[#F1EBDD]"
                 >
                   <div className="flex min-w-0 items-center gap-3">
@@ -148,14 +148,14 @@ export default async function AdminPage() {
                     </span>
                     <div className="min-w-0">
                       <p className="truncate font-bold">{post.title}</p>
-                      <p className="text-xs text-[#6E6A61]">Último cambio {fechaCorta(post.updated_at)}</p>
+                      <p className="text-xs text-[#6E6A61]">Last edited {fechaCorta(post.updated_at)}</p>
                     </div>
                   </div>
-                  <span className="shrink-0 text-sm font-bold text-[#DE6439]">Seguir →</span>
+                  <span className="shrink-0 text-sm font-bold text-[#DE6439]">Continue →</span>
                 </Link>
               ))
             ) : (
-              <p className="rounded-2xl bg-[#FAF8F3] p-8 text-center text-sm text-[#6E6A61]">No hay borradores pendientes.</p>
+              <p className="rounded-2xl bg-[#FAF8F3] p-8 text-center text-sm text-[#6E6A61]">No drafts pending.</p>
             )}
           </div>
 
@@ -176,26 +176,26 @@ export default async function AdminPage() {
         </div>
 
         <div className="rounded-3xl bg-[#1C1C1B] p-7 text-white shadow-[0_18px_45px_rgba(28,28,27,0.25)]">
-          <h2 className="font-sans text-sm font-bold uppercase tracking-[0.2em] text-white/60">Acciones rápidas</h2>
+          <h2 className="font-sans text-sm font-bold uppercase tracking-[0.2em] text-white/60">Quick actions</h2>
           <div className="mt-5 flex flex-col gap-3">
             <Link
-              href="/admin/articulos/nuevo"
+              href="/admin/posts/new"
               className="flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3.5 text-sm font-bold text-[#1C1C1B] transition hover:bg-[#F3EFE6]"
             >
-              <IconPlus className="size-4" /> Nuevo artículo
+              <IconPlus className="size-4" /> New article
             </Link>
-            <Link href="/admin/productos/nuevo" className="rounded-xl bg-[#F1774E] px-4 py-3.5 text-center text-sm font-bold transition hover:bg-[#DE6439]">
-              Agregar producto
+            <Link href="/admin/products/new" className="rounded-xl bg-[#F1774E] px-4 py-3.5 text-center text-sm font-bold transition hover:bg-[#DE6439]">
+              Add product
             </Link>
             <Link href="/whats-pouring" target="_blank" className="rounded-xl bg-white/10 px-4 py-3.5 text-center text-sm font-bold transition hover:bg-white/15">
-              Ver What’s Pouring
+              View What’s Pouring
             </Link>
             <Link
               href="/"
               target="_blank"
               className="mt-1 rounded-xl border border-white/20 px-4 py-3 text-center text-sm font-semibold text-white/70 transition hover:text-white"
             >
-              Ver sitio
+              View site
             </Link>
           </div>
         </div>
@@ -203,9 +203,9 @@ export default async function AdminPage() {
 
       <section className="rounded-3xl border border-[#1C1C1B]/8 bg-white p-7 shadow-[0_10px_30px_rgba(28,28,27,0.05)]">
         <div className="flex items-center justify-between gap-4">
-          <h2 className="font-sans text-xl font-black normal-case text-[#1C1C1B]">Últimos artículos</h2>
-          <Link href="/admin/articulos" className="text-sm font-bold text-[#DE6439]">
-            Ver todos →
+          <h2 className="font-sans text-xl font-black normal-case text-[#1C1C1B]">Latest articles</h2>
+          <Link href="/admin/posts" className="text-sm font-bold text-[#DE6439]">
+            View all →
           </Link>
         </div>
 
@@ -214,25 +214,25 @@ export default async function AdminPage() {
             ultimos.map((post) => (
               <Link
                 key={post.id}
-                href={`/admin/articulos/${post.id}`}
+                href={`/admin/posts/${post.id}`}
                 className="grid gap-3 py-4 transition hover:bg-[#FCFBF8] md:grid-cols-[1fr_auto_auto] md:items-center"
               >
                 <div className="min-w-0">
                   <p className="truncate font-semibold">{post.title}</p>
                   <p className="text-sm text-[#6E6A61]">{fechaCorta(post.published_on)}</p>
                 </div>
-                {post.featured ? <span className="rounded-full bg-[#FDF0EA] px-2.5 py-1 text-xs font-bold text-[#DE6439]">★ Destacado</span> : <span />}
+                {post.featured ? <span className="rounded-full bg-[#FDF0EA] px-2.5 py-1 text-xs font-bold text-[#DE6439]">★ Featured</span> : <span />}
                 <span
                   className={`justify-self-start rounded-full px-2.5 py-1 text-xs font-bold md:justify-self-end ${
                     post.published ? "bg-emerald-50 text-emerald-700" : "bg-[#F1EBDD] text-[#6E6A61]"
                   }`}
                 >
-                  {post.published ? "Publicado" : "Borrador"}
+                  {post.published ? "Published" : "Draft"}
                 </span>
               </Link>
             ))
           ) : (
-            <p className="py-8 text-sm text-[#6E6A61]">Todavía no hay artículos.</p>
+            <p className="py-8 text-sm text-[#6E6A61]">No articles yet.</p>
           )}
         </div>
       </section>

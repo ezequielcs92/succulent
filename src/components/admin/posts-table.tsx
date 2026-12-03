@@ -12,9 +12,9 @@ import { control } from "./theme";
 const POR_PAGINA = 20;
 
 const acciones: { valor: PostBulkAction; texto: string }[] = [
-  { valor: "publicar", texto: "Publicar" },
-  { valor: "borrador", texto: "Pasar a borrador" },
-  { valor: "eliminar", texto: "Eliminar" },
+  { valor: "publicar", texto: "Publish" },
+  { valor: "borrador", texto: "Move to draft" },
+  { valor: "eliminar", texto: "Delete" },
 ];
 
 export function PostsTable({ posts, estadoInicial }: { posts: AdminPost[]; estadoInicial?: string }) {
@@ -31,9 +31,9 @@ export function PostsTable({ posts, estadoInicial }: { posts: AdminPost[]; estad
     const termino = busqueda.trim().toLowerCase();
     return posts.filter((post) => {
       if (termino && !post.title.toLowerCase().includes(termino) && !post.slug.includes(termino)) return false;
-      if (estado === "publicados" && !post.published) return false;
-      if (estado === "borradores" && post.published) return false;
-      if (estado === "sin-portada" && post.cover_image) return false;
+      if (estado === "published" && !post.published) return false;
+      if (estado === "drafts" && post.published) return false;
+      if (estado === "no-cover" && post.cover_image) return false;
       return true;
     });
   }, [posts, busqueda, estado]);
@@ -70,7 +70,7 @@ export function PostsTable({ posts, estadoInicial }: { posts: AdminPost[]; estad
     if (!accion) return;
     if (
       accion === "eliminar" &&
-      !window.confirm(`¿Eliminar ${seleccion.size} artículo${seleccion.size === 1 ? "" : "s"}? Se borran también sus fotos y no se puede deshacer.`)
+      !window.confirm(`Delete ${seleccion.size} article${seleccion.size === 1 ? "" : "s"}? Their photos are deleted too and this cannot be undone.`)
     ) {
       return;
     }
@@ -82,8 +82,8 @@ export function PostsTable({ posts, estadoInicial }: { posts: AdminPost[]; estad
         return;
       }
       const n = resultado.count ?? 0;
-      const verbo = accion === "eliminar" ? "eliminado" : "actualizado";
-      setMensaje({ tipo: "ok", texto: `Listo: ${n} artículo${n === 1 ? "" : "s"} ${verbo}${n === 1 ? "" : "s"}.` });
+      const verbo = accion === "eliminar" ? "deleted" : "updated";
+      setMensaje({ tipo: "ok", texto: `Done: ${n} article${n === 1 ? "" : "s"} ${verbo}.` });
       setSeleccion(new Set());
       setAccion("");
       router.refresh();
@@ -97,14 +97,14 @@ export function PostsTable({ posts, estadoInicial }: { posts: AdminPost[]; estad
           type="search"
           value={busqueda}
           onChange={(evento) => filtrar(() => setBusqueda(evento.target.value))}
-          placeholder="Buscar por título…"
+          placeholder="Search by title…"
           className={`${control} min-w-[14rem] flex-1`}
         />
         <select value={estado} onChange={(evento) => filtrar(() => setEstado(evento.target.value))} className={control}>
-          <option value="">Todos los estados</option>
-          <option value="publicados">Publicados</option>
-          <option value="borradores">Borradores</option>
-          <option value="sin-portada">Sin foto de portada</option>
+          <option value="">All statuses</option>
+          <option value="published">Published</option>
+          <option value="drafts">Drafts</option>
+          <option value="no-cover">No cover photo</option>
         </select>
       </div>
 
@@ -112,11 +112,11 @@ export function PostsTable({ posts, estadoInicial }: { posts: AdminPost[]; estad
         <p className="text-sm font-semibold text-[#6E6A61]">
           {seleccion.size ? (
             <span className="text-[#DE6439]">
-              {seleccion.size} seleccionado{seleccion.size === 1 ? "" : "s"}
+              {seleccion.size} selected
             </span>
           ) : (
             <>
-              Mostrando {filtrados.length ? (paginaActual - 1) * POR_PAGINA + 1 : 0}–{Math.min(paginaActual * POR_PAGINA, filtrados.length)} de{" "}
+              Showing {filtrados.length ? (paginaActual - 1) * POR_PAGINA + 1 : 0}–{Math.min(paginaActual * POR_PAGINA, filtrados.length)} of{" "}
               {filtrados.length}
             </>
           )}
@@ -128,7 +128,7 @@ export function PostsTable({ posts, estadoInicial }: { posts: AdminPost[]; estad
             disabled={!seleccion.size || aplicando}
             className={`${control} py-2 disabled:opacity-50`}
           >
-            <option value="">Acciones masivas</option>
+            <option value="">Bulk actions</option>
             {acciones.map((item) => (
               <option key={item.valor} value={item.valor}>
                 {item.texto}
@@ -141,7 +141,7 @@ export function PostsTable({ posts, estadoInicial }: { posts: AdminPost[]; estad
             disabled={!seleccion.size || !accion || aplicando}
             className="rounded-xl bg-[#1C1C1B] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#3a3a38] disabled:cursor-not-allowed disabled:bg-[#E6E1D6] disabled:text-[#9D978B]"
           >
-            {aplicando ? "Aplicando…" : "Aplicar"}
+            {aplicando ? "Applying…" : "Apply"}
           </button>
         </div>
       </div>
@@ -157,13 +157,13 @@ export function PostsTable({ posts, estadoInicial }: { posts: AdminPost[]; estad
           <thead className="border-b border-[#1C1C1B]/10 bg-[#FAF8F3] text-xs font-bold uppercase tracking-[0.08em] text-[#6E6A61]">
             <tr>
               <th className="w-12 px-4 py-3">
-                <input type="checkbox" checked={todosMarcados} onChange={alternarPagina} aria-label="Seleccionar página" className="accent-[#F1774E]" />
+                <input type="checkbox" checked={todosMarcados} onChange={alternarPagina} aria-label="Select page" className="accent-[#F1774E]" />
               </th>
-              <th className="w-20 px-2 py-3">Portada</th>
-              <th className="px-4 py-3">Artículo</th>
-              <th className="px-4 py-3">Estado</th>
-              <th className="px-4 py-3">Fecha</th>
-              <th className="px-4 py-3 text-right">Acciones</th>
+              <th className="w-20 px-2 py-3">Cover</th>
+              <th className="px-4 py-3">Article</th>
+              <th className="px-4 py-3">Status</th>
+              <th className="px-4 py-3">Date</th>
+              <th className="px-4 py-3 text-right">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#1C1C1B]/8">
@@ -176,7 +176,7 @@ export function PostsTable({ posts, estadoInicial }: { posts: AdminPost[]; estad
                       type="checkbox"
                       checked={marcado}
                       onChange={() => alternar(post.id)}
-                      aria-label={`Seleccionar ${post.title}`}
+                      aria-label={`Select ${post.title}`}
                       className="accent-[#F1774E]"
                     />
                   </td>
@@ -186,7 +186,7 @@ export function PostsTable({ posts, estadoInicial }: { posts: AdminPost[]; estad
                     </div>
                   </td>
                   <td className="max-w-md px-4 py-3">
-                    <Link href={`/admin/articulos/${post.id}`} className="font-bold text-[#1C1C1B] hover:text-[#DE6439]">
+                    <Link href={`/admin/posts/${post.id}`} className="font-bold text-[#1C1C1B] hover:text-[#DE6439]">
                       {post.title}
                     </Link>
                     <p className="truncate text-xs text-[#8F8A80]">/{post.slug}</p>
@@ -198,19 +198,19 @@ export function PostsTable({ posts, estadoInicial }: { posts: AdminPost[]; estad
                           post.published ? "bg-emerald-50 text-emerald-700" : "bg-[#F1EBDD] text-[#6E6A61]"
                         }`}
                       >
-                        {post.published ? "Publicado" : "Borrador"}
+                        {post.published ? "Published" : "Draft"}
                       </span>
-                      {post.featured ? <span className="rounded-full bg-[#FDF0EA] px-2.5 py-1 text-xs font-bold text-[#DE6439]">★ Destacado</span> : null}
+                      {post.featured ? <span className="rounded-full bg-[#FDF0EA] px-2.5 py-1 text-xs font-bold text-[#DE6439]">★ Featured</span> : null}
                     </div>
                   </td>
                   <td className="px-4 py-3 tabular-nums text-[#6E6A61]">{fechaCorta(post.published_on)}</td>
                   <td className="whitespace-nowrap px-4 py-3 text-right">
-                    <Link href={`/admin/articulos/${post.id}`} className="font-bold text-[#DE6439] hover:underline">
-                      Editar
+                    <Link href={`/admin/posts/${post.id}`} className="font-bold text-[#DE6439] hover:underline">
+                      Edit
                     </Link>
                     {post.published ? (
                       <Link href={`/whats-pouring/${post.slug}`} target="_blank" className="ml-4 font-semibold text-[#8F8A80] hover:text-[#1C1C1B]">
-                        Ver
+                        View
                       </Link>
                     ) : null}
                   </td>
@@ -220,7 +220,7 @@ export function PostsTable({ posts, estadoInicial }: { posts: AdminPost[]; estad
             {!visibles.length ? (
               <tr>
                 <td colSpan={6} className="px-4 py-12 text-center text-[#8F8A80]">
-                  {posts.length ? "No hay artículos con esos filtros." : "Todavía no hay artículos. Creá el primero con “Nuevo artículo”."}
+                  {posts.length ? "No articles match these filters." : "No articles yet. Create the first one with “New article”."}
                 </td>
               </tr>
             ) : null}

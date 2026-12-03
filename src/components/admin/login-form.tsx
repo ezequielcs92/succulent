@@ -6,15 +6,15 @@ import { createClient } from "@/lib/supabase/client";
 import { field, label, primaryButton } from "./theme";
 
 const errores: Record<string, string> = {
-  "Invalid login credentials": "Email o contraseña incorrectos.",
-  "Email not confirmed": "Esta cuenta todavía no confirmó su email.",
+  "Invalid login credentials": "Wrong email or password.",
+  "Email not confirmed": "This account has not confirmed its email yet.",
 };
 
 export function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [error, setError] = useState<string | null>(
-    searchParams.get("error") === "sin-acceso" ? "Esta cuenta no tiene acceso al panel. Pedile a un administrador que te habilite." : null,
+    searchParams.get("error") === "no-access" ? "This account has no access to the panel. Ask an administrator to enable it." : null,
   );
   const [enviando, setEnviando] = useState(false);
 
@@ -31,7 +31,7 @@ export function LoginForm() {
 
     if (fallo) {
       setEnviando(false);
-      setError(errores[fallo.message] ?? "No se pudo ingresar. Probá de nuevo.");
+      setError(errores[fallo.message] ?? "Could not sign in. Please try again.");
       return;
     }
 
@@ -51,7 +51,7 @@ export function LoginForm() {
       </div>
       <div>
         <label htmlFor="password" className={label}>
-          Contraseña
+          Password
         </label>
         <input id="password" name="password" type="password" required autoComplete="current-password" className={field} />
       </div>
@@ -59,7 +59,7 @@ export function LoginForm() {
       {error ? <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</p> : null}
 
       <button disabled={enviando} className={`${primaryButton} w-full py-3.5`}>
-        {enviando ? "Ingresando…" : "Ingresar"}
+        {enviando ? "Signing in…" : "Sign in"}
       </button>
     </form>
   );

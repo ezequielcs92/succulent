@@ -15,8 +15,8 @@ export default async function EditarProductoPage({ params }: { params: Promise<{
   return (
     <div className="space-y-6">
       <header>
-        <Link href="/admin/productos" className="text-sm font-bold text-[#8F8A80] hover:text-[#DE6439]">
-          ← Productos
+        <Link href="/admin/products" className="text-sm font-bold text-[#8F8A80] hover:text-[#DE6439]">
+          ← Products
         </Link>
         <h1 className={`${pageTitle} mt-2 text-4xl`}>{product.name}</h1>
       </header>

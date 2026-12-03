@@ -8,8 +8,8 @@ import { PRODUCT_ADMIN_COLUMNS } from "@/lib/admin/columns";
 
 const ORDEN_CATEGORIA: Record<string, number> = { mezcal: 0, tequila: 1, other: 2 };
 
-export default async function ProductosPage({ searchParams }: { searchParams: Promise<{ estado?: string; guardado?: string }> }) {
-  const { estado, guardado } = await searchParams;
+export default async function ProductosPage({ searchParams }: { searchParams: Promise<{ status?: string; saved?: string }> }) {
+  const { status: estado, saved: guardado } = await searchParams;
   const { supabase } = await requireStaff();
   const { data } = await supabase.from("products").select(PRODUCT_ADMIN_COLUMNS).order("position").order("name");
 
@@ -22,15 +22,15 @@ export default async function ProductosPage({ searchParams }: { searchParams: Pr
     <div className="space-y-6">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className={overline}>Catálogo</p>
-          <h1 className={pageTitle}>Productos</h1>
+          <p className={overline}>Catalogue</p>
+          <h1 className={pageTitle}>Products</h1>
         </div>
-        <Link href="/admin/productos/nuevo" className={primaryButton}>
-          <IconPlus className="size-4" /> Agregar producto
+        <Link href="/admin/products/new" className={primaryButton}>
+          <IconPlus className="size-4" /> Add product
         </Link>
       </header>
 
-      {guardado ? <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">“{guardado}” quedó guardado.</p> : null}
+      {guardado ? <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">“{guardado}” was saved.</p> : null}
 
       <ProductsTable products={products} estadoInicial={estado} />
     </div>

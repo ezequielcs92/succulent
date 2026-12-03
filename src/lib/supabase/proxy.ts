@@ -47,7 +47,7 @@ export async function updateSession(request: NextRequest) {
   if (!profile) {
     const url = request.nextUrl.clone();
     url.pathname = LOGIN;
-    url.search = "?error=sin-acceso";
+    url.search = "?error=no-access";
     return NextResponse.redirect(url);
   }
 

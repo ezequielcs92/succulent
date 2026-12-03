@@ -28,13 +28,13 @@ export async function saveProduct(_prev: ProductFormState, formData: FormData): 
   const active = formData.get("active") === "on";
   const posicionTexto = texto(formData, "position");
 
-  if (!name) return { error: "El producto necesita un nombre." };
-  if (!slug) return { error: "El identificador quedó vacío: revisá el nombre." };
-  if (!isCategory(category)) return { error: "Elegí la categoría del producto." };
-  if (active && !image) return { error: "Para mostrarlo en el sitio, el producto necesita una foto." };
+  if (!name) return { error: "The product needs a name." };
+  if (!slug) return { error: "The identifier came out empty: check the name." };
+  if (!isCategory(category)) return { error: "Choose the product category." };
+  if (active && !image) return { error: "The product needs a photo to be shown on the site." };
 
   let position = Number(posicionTexto);
-  if (posicionTexto && (!Number.isInteger(position) || position < 0)) return { error: "El orden tiene que ser un número entero positivo." };
+  if (posicionTexto && (!Number.isInteger(position) || position < 0)) return { error: "Order must be a positive whole number." };
   if (!posicionTexto) {
     // Sin orden indicado, va al final de su categoría.
     const { data: ultimo } = await supabase
@@ -52,21 +52,21 @@ export async function saveProduct(_prev: ProductFormState, formData: FormData): 
   let fotoAnterior: string | null = null;
   if (id) {
     const { data } = await supabase.from("products").select("image").eq("id", id).maybeSingle();
-    if (!data) return { error: "Este producto ya no existe. Volvé al listado." };
+    if (!data) return { error: "This product no longer exists. Go back to the list." };
     fotoAnterior = data.image;
   }
 
   const { error } = id ? await supabase.from("products").update(datos).eq("id", id) : await supabase.from("products").insert(datos);
   if (error) {
-    if (error.code === "23505") return { error: `Ya existe un producto con el identificador “${slug}”. Cambiá el nombre o el identificador.` };
-    return { error: "No se pudo guardar el producto. Probá de nuevo." };
+    if (error.code === "23505") return { error: `A product with the identifier “${slug}” already exists. Change the name or the identifier.` };
+    return { error: "Could not save the product. Please try again." };
   }
 
   const quitadas = removedUploads([fotoAnterior], [image]);
   if (quitadas.length) await supabase.storage.from(MEDIA_BUCKET).remove(quitadas);
 
   revalidateCatalogue();
-  redirect(`/admin/productos?guardado=${encodeURIComponent(name)}`);
+  redirect(`/admin/products?saved=${encodeURIComponent(name)}`);
 }
 
 export type ProductBulkAction = "mostrar" | "ocultar" | "categoria" | "eliminar";
@@ -77,13 +77,13 @@ export async function bulkUpdateProducts(
   action: ProductBulkAction,
   value?: string,
 ): Promise<{ error?: string; count?: number }> {
-  if (!ids.length) return { error: "No hay productos seleccionados." };
+  if (!ids.length) return { error: "No products selected." };
   const { supabase } = await requireStaff();
 
   if (action === "eliminar") {
     const { data: filas } = await supabase.from("products").select("image").in("id", ids);
     const { error, count } = await supabase.from("products").delete({ count: "exact" }).in("id", ids);
-    if (error) return { error: "No se pudieron eliminar los productos." };
+    if (error) return { error: "Could not delete the products." };
     const fotos = removedUploads((filas ?? []).map((f) => f.image), []);
     if (fotos.length) await supabase.storage.from(MEDIA_BUCKET).remove(fotos);
     revalidateCatalogue();
@@ -94,7 +94,7 @@ export async function bulkUpdateProducts(
   switch (action) {
     case "mostrar": {
       const { count: sinFoto } = await supabase.from("products").select("id", { count: "exact", head: true }).in("id", ids).is("image", null);
-      if (sinFoto) return { error: `${sinFoto} de los seleccionados no tiene foto: cargala antes de mostrarlo.` };
+      if (sinFoto) return { error: `${sinFoto} of the selected products have no photo: add one before showing them.` };
       cambios = { active: true };
       break;
     }
@@ -102,15 +102,15 @@ export async function bulkUpdateProducts(
       cambios = { active: false };
       break;
     case "categoria":
-      if (!value || !isCategory(value)) return { error: "Elegí la categoría nueva." };
+      if (!value || !isCategory(value)) return { error: "Choose the new category." };
       cambios = { category: value };
       break;
     default:
-      return { error: "Acción desconocida." };
+      return { error: "Unknown action." };
   }
 
   const { error, count } = await supabase.from("products").update(cambios, { count: "exact" }).in("id", ids);
-  if (error) return { error: "No se pudieron actualizar los productos." };
+  if (error) return { error: "Could not update the products." };
 
   revalidateCatalogue();
   return { count: count ?? ids.length };

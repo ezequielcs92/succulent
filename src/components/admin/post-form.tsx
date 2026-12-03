@@ -28,7 +28,7 @@ export type AdminPost = {
   updated_at?: string;
 };
 
-const PARRAFOS = "Separá los párrafos con una línea en blanco.";
+const PARRAFOS = "Separate paragraphs with a blank line.";
 
 function hoy() {
   const d = new Date();
@@ -58,7 +58,7 @@ export function PostForm({ post }: { post?: AdminPost }) {
   const [subiendo, setSubiendo] = useState<Set<string>>(new Set());
 
   const slugFinal = slugManual ? slug : slugify(title);
-  const carpeta = `posts/${slugFinal || "nuevo"}`;
+  const carpeta = `posts/${slugFinal || "new"}`;
 
   const alSubir = useCallback((nombre: string, activo: boolean) => {
     setSubiendo((actual) => {
@@ -80,11 +80,11 @@ export function PostForm({ post }: { post?: AdminPost }) {
       <div className="grid items-start gap-6 xl:grid-cols-[1.6fr_1fr]">
         <div className="space-y-6">
           <section className={card}>
-            <h2 className={sectionTitle}>Encabezado</h2>
+            <h2 className={sectionTitle}>Header</h2>
             <div className="mt-5 space-y-5">
               <div>
                 <label htmlFor="title" className={label}>
-                  Título
+                  Title
                 </label>
                 <input
                   id="title"
@@ -92,14 +92,14 @@ export function PostForm({ post }: { post?: AdminPost }) {
                   required
                   value={title}
                   onChange={(evento) => setTitle(evento.target.value)}
-                  placeholder="Ej: A Liquid Journey from Oaxaca to Jalisco"
+                  placeholder="e.g. A Liquid Journey from Oaxaca to Jalisco"
                   className={field}
                 />
               </div>
 
               <div>
                 <label htmlFor="slug" className={label}>
-                  URL del artículo
+                  Article URL
                 </label>
                 <div className="flex items-center overflow-hidden rounded-xl border border-[#1C1C1B]/15 bg-[#FAF8F3] focus-within:border-[#F1774E] focus-within:ring-2 focus-within:ring-[#F1774E]/25">
                   <span className="whitespace-nowrap pl-4 text-sm text-[#8F8A80]">/whats-pouring/</span>
@@ -114,68 +114,68 @@ export function PostForm({ post }: { post?: AdminPost }) {
                     className="w-full bg-transparent px-1 py-3 text-sm font-semibold outline-none"
                   />
                 </div>
-                <p className={hint}>Se completa sola con el título. Si la cambiás en un artículo publicado, los links viejos dejan de funcionar.</p>
+                <p className={hint}>Filled in from the title. Changing it on a published article breaks the links already shared.</p>
               </div>
 
-              <Texto name="subtitle" titulo="Subtítulo" filas={2} valor={post?.subtitle} ayuda="Va debajo del título, en el artículo y en el destacado del listado." />
-              <Texto name="excerpt" titulo="Resumen para la tarjeta" filas={3} valor={post?.excerpt} ayuda="Es el texto corto de la tarjeta en el listado. Si lo dejás vacío, se usa el subtítulo." />
+              <Texto name="subtitle" titulo="Subtitle" filas={2} valor={post?.subtitle} ayuda="Shown under the title, on the article and on the featured post of the listing." />
+              <Texto name="excerpt" titulo="Card summary" filas={3} valor={post?.excerpt} ayuda="Short text on the listing card. Leave it empty to use the subtitle." />
             </div>
           </section>
 
           <section className={card}>
-            <h2 className={sectionTitle}>Cuerpo del artículo</h2>
+            <h2 className={sectionTitle}>Article body</h2>
             <p className="mt-1 text-sm text-[#6E6A61]">
-              Sigue la plantilla del diseño: introducción, texto con foto, cita, foto con texto y cierre. Lo que dejes vacío no se muestra.
+              Follows the design template: introduction, text with photo, quote, photo with text and closing. Anything left empty is not shown.
             </p>
 
             <div className="mt-6 space-y-8">
-              <Texto name="intro" titulo="Introducción" filas={8} valor={post?.intro} ayuda={PARRAFOS} />
+              <Texto name="intro" titulo="Introduction" filas={8} valor={post?.intro} ayuda={PARRAFOS} />
 
               <div>
-                <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-[#B29A76]">Bloque 1 · texto a la izquierda, foto a la derecha</p>
+                <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-[#B29A76]">Block 1 · text on the left, photo on the right</p>
                 <div className="grid gap-5 md:grid-cols-[1.4fr_1fr]">
-                  <Texto name="side_a" titulo="Texto" filas={9} valor={post?.side_a} ayuda={PARRAFOS} />
+                  <Texto name="side_a" titulo="Text" filas={9} valor={post?.side_a} ayuda={PARRAFOS} />
                   <div>
-                    <p className={label}>Foto</p>
+                    <p className={label}>Photo</p>
                     <ImageField name="side_a_image" initial={post?.side_a_image ?? null} folder={carpeta} aspect="aspect-[3/4]" onUploadingChange={alSubir} />
                   </div>
                 </div>
               </div>
 
               <div className="grid gap-5 md:grid-cols-[1.4fr_1fr]">
-                <Texto name="quote" titulo="Cita destacada" filas={3} valor={post?.quote} placeholder="Sin comillas: se agregan solas." />
+                <Texto name="quote" titulo="Pull quote" filas={3} valor={post?.quote} placeholder="No quotation marks: they are added automatically." />
                 <div>
                   <label htmlFor="quote_by" className={label}>
-                    Autor de la cita
+                    Quote author
                   </label>
                   <input id="quote_by" name="quote_by" defaultValue={post?.quote_by ?? ""} className={field} />
                 </div>
               </div>
 
               <div>
-                <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-[#B29A76]">Bloque 2 · foto a la izquierda, texto a la derecha</p>
+                <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-[#B29A76]">Block 2 · photo on the left, text on the right</p>
                 <div className="grid gap-5 md:grid-cols-[1fr_1.4fr]">
                   <div>
-                    <p className={label}>Foto</p>
+                    <p className={label}>Photo</p>
                     <ImageField name="side_b_image" initial={post?.side_b_image ?? null} folder={carpeta} aspect="aspect-[3/4]" onUploadingChange={alSubir} />
                   </div>
-                  <Texto name="side_b" titulo="Texto" filas={9} valor={post?.side_b} ayuda={PARRAFOS} />
+                  <Texto name="side_b" titulo="Text" filas={9} valor={post?.side_b} ayuda={PARRAFOS} />
                 </div>
               </div>
 
-              <Texto name="closing" titulo="Cierre" filas={6} valor={post?.closing} ayuda={PARRAFOS} />
+              <Texto name="closing" titulo="Closing" filas={6} valor={post?.closing} ayuda={PARRAFOS} />
             </div>
           </section>
         </div>
 
         <div className="space-y-6 xl:sticky xl:top-8">
           <section className={card}>
-            <h2 className={sectionTitle}>Publicación</h2>
+            <h2 className={sectionTitle}>Publishing</h2>
 
             <div className="mt-5 grid grid-cols-2 gap-2 rounded-xl bg-[#F3EFE6] p-1">
               {[
-                { valor: true, texto: "Publicado" },
-                { valor: false, texto: "Borrador" },
+                { valor: true, texto: "Published" },
+                { valor: false, texto: "Draft" },
               ].map((opcion) => (
                 <label
                   key={opcion.texto}
@@ -195,32 +195,32 @@ export function PostForm({ post }: { post?: AdminPost }) {
                 </label>
               ))}
             </div>
-            <p className={hint}>{publicado ? "Se ve en What’s Pouring apenas guardes." : "Queda guardado pero no aparece en el sitio."}</p>
+            <p className={hint}>{publicado ? "Shows on What’s Pouring as soon as you save." : "Saved, but not shown on the site."}</p>
 
             <label htmlFor="published_on" className={`${label} mt-5`}>
-              Fecha del artículo
+              Article date
             </label>
             <input id="published_on" name="published_on" type="date" required defaultValue={post?.published_on ?? hoy()} className={field} />
-            <p className={hint}>Ordena el listado: los más nuevos primero.</p>
+            <p className={hint}>Sorts the listing: newest first.</p>
 
             <label className="mt-5 flex cursor-pointer items-center justify-between gap-4 rounded-xl bg-[#FAF8F3] px-4 py-3">
               <span>
-                <span className="block text-sm font-bold">Destacado</span>
-                <span className="text-xs text-[#6E6A61]">Encabeza el listado en grande. Solo puede haber uno.</span>
+                <span className="block text-sm font-bold">Featured</span>
+                <span className="text-xs text-[#6E6A61]">Leads the listing in large format. Only one at a time.</span>
               </span>
               <input name="featured" type="checkbox" defaultChecked={post?.featured ?? false} className="size-5 accent-[#F1774E]" />
             </label>
           </section>
 
           <section className={card}>
-            <h2 className={sectionTitle}>Foto de portada</h2>
+            <h2 className={sectionTitle}>Cover photo</h2>
             <div className="mt-4">
               <ImageField
                 name="cover_image"
                 initial={post?.cover_image ?? null}
                 folder={carpeta}
                 aspect="aspect-[805/492]"
-                help="Se usa en la tarjeta, en el destacado y arriba del artículo. Horizontal, idealmente 2000 px de ancho."
+                help="Used on the card, the featured post and the top of the article. Landscape, ideally 2000 px wide."
                 onUploadingChange={alSubir}
               />
             </div>
@@ -229,15 +229,15 @@ export function PostForm({ post }: { post?: AdminPost }) {
       </div>
 
       <div className="sticky bottom-0 mt-8 flex items-center justify-end gap-3 border-t border-[#1C1C1B]/10 bg-[#F3EFE6]/95 py-4 backdrop-blur">
-        {subiendo.size ? <span className="mr-auto text-sm font-semibold text-[#DE6439]">Esperando que terminen de subir las fotos…</span> : null}
+        {subiendo.size ? <span className="mr-auto text-sm font-semibold text-[#DE6439]">Waiting for the photos to finish uploading…</span> : null}
         <Link
-          href="/admin/articulos"
+          href="/admin/posts"
           className="rounded-xl border border-[#1C1C1B]/15 bg-white px-5 py-3 text-sm font-bold text-[#6E6A61] transition hover:text-[#1C1C1B]"
         >
-          Cancelar
+          Cancel
         </Link>
         <button disabled={guardando || subiendo.size > 0} className={primaryButton}>
-          {guardando ? "Guardando…" : post ? "Guardar cambios" : "Crear artículo"}
+          {guardando ? "Saving…" : post ? "Save changes" : "Create article"}
         </button>
       </div>
     </form>

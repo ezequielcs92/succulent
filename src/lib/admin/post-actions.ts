@@ -39,9 +39,9 @@ export async function savePost(_prev: PostFormState, formData: FormData): Promis
   const published = texto(formData, "status") === "published";
   const featured = formData.get("featured") === "on";
 
-  if (!title) return { error: "El artículo necesita un título." };
-  if (!slug) return { error: "La URL del artículo quedó vacía: revisá el título." };
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(published_on)) return { error: "Elegí la fecha del artículo." };
+  if (!title) return { error: "The article needs a title." };
+  if (!slug) return { error: "The article URL came out empty: check the title." };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(published_on)) return { error: "Choose the article date." };
 
   const datos = {
     title,
@@ -62,13 +62,13 @@ export async function savePost(_prev: PostFormState, formData: FormData): Promis
     closing: parrafos(formData, "closing"),
   };
 
-  if (published && !datos.cover_image) return { error: "Para publicar el artículo falta la foto de portada." };
-  if (published && !datos.intro) return { error: "Para publicar el artículo falta el texto de introducción." };
+  if (published && !datos.cover_image) return { error: "Add a cover photo before publishing the article." };
+  if (published && !datos.intro) return { error: "Add the introduction before publishing the article." };
 
   let anterior: { slug: string; cover_image: string | null; side_a_image: string | null; side_b_image: string | null } | null = null;
   if (id) {
     const { data } = await supabase.from("posts").select("slug, cover_image, side_a_image, side_b_image").eq("id", id).maybeSingle();
-    if (!data) return { error: "Este artículo ya no existe. Volvé al listado." };
+    if (!data) return { error: "This article no longer exists. Go back to the list." };
     anterior = data;
   }
 
@@ -76,16 +76,16 @@ export async function savePost(_prev: PostFormState, formData: FormData): Promis
   if (featured) {
     const quitar = supabase.from("posts").update({ featured: false }).eq("featured", true);
     const { error } = id ? await quitar.neq("id", id) : await quitar;
-    if (error) return { error: "No se pudo marcar el artículo como destacado. Probá de nuevo." };
+    if (error) return { error: "Could not mark the article as featured. Please try again." };
   }
 
   const { error } = id ? await supabase.from("posts").update(datos).eq("id", id) : await supabase.from("posts").insert(datos);
 
   if (error) {
     if (error.code === "23505" && error.message.includes("slug")) {
-      return { error: `Ya existe un artículo con la URL “${slug}”. Cambiá el título o la URL.` };
+      return { error: `An article with the URL “${slug}” already exists. Change the title or the URL.` };
     }
-    return { error: "No se pudo guardar el artículo. Probá de nuevo." };
+    return { error: "Could not save the article. Please try again." };
   }
 
   if (anterior) {
@@ -97,14 +97,14 @@ export async function savePost(_prev: PostFormState, formData: FormData): Promis
   }
 
   revalidateBlog([slug, ...(anterior && anterior.slug !== slug ? [anterior.slug] : [])]);
-  redirect(`/admin/articulos?guardado=${encodeURIComponent(title)}`);
+  redirect(`/admin/posts?saved=${encodeURIComponent(title)}`);
 }
 
 export type PostBulkAction = "publicar" | "borrador" | "eliminar";
 
 /** Acciones masivas del listado, sobre los artículos seleccionados. */
 export async function bulkUpdatePosts(ids: string[], action: PostBulkAction): Promise<{ error?: string; count?: number }> {
-  if (!ids.length) return { error: "No hay artículos seleccionados." };
+  if (!ids.length) return { error: "No articles selected." };
   const { supabase } = await requireStaff();
 
   const { data: filas } = await supabase.from("posts").select("id, slug, cover_image, side_a_image, side_b_image").in("id", ids);
@@ -112,7 +112,7 @@ export async function bulkUpdatePosts(ids: string[], action: PostBulkAction): Pr
 
   if (action === "eliminar") {
     const { error, count } = await supabase.from("posts").delete({ count: "exact" }).in("id", ids);
-    if (error) return { error: "No se pudieron eliminar los artículos." };
+    if (error) return { error: "Could not delete the articles." };
     const fotos = removedUploads(
       (filas ?? []).flatMap((f) => IMAGE_FIELDS.map((campo) => f[campo])),
       [],
@@ -124,14 +124,14 @@ export async function bulkUpdatePosts(ids: string[], action: PostBulkAction): Pr
 
   if (action === "publicar") {
     const sinPortada = (filas ?? []).filter((f) => !f.cover_image).length;
-    if (sinPortada) return { error: `${sinPortada} de los seleccionados no tiene foto de portada: cargala antes de publicar.` };
+    if (sinPortada) return { error: `${sinPortada} of the selected articles have no cover photo: add one before publishing.` };
   }
 
   const { error, count } = await supabase
     .from("posts")
     .update({ published: action === "publicar" }, { count: "exact" })
     .in("id", ids);
-  if (error) return { error: "No se pudieron actualizar los artículos." };
+  if (error) return { error: "Could not update the articles." };
 
   revalidateBlog(slugs);
   return { count: count ?? ids.length };

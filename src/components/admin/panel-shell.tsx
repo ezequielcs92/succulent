@@ -4,7 +4,7 @@ import { AdminNav } from "./admin-nav";
 import { IconGlobe, IconLogout } from "./icons";
 
 const roleLabel: Record<string, string> = {
-  admin: "Administrador",
+  admin: "Administrator",
   editor: "Editor",
 };
 
@@ -24,7 +24,7 @@ export function PanelShell({ children, userLabel, role }: { children: React.Reac
         <AdminNav role={role} />
 
         <div className="border-t border-white/10 px-6 py-5">
-          <p className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-white/35">Sesión</p>
+          <p className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-white/35">Session</p>
           <p className="mt-1.5 truncate text-sm font-bold">{userLabel}</p>
           <p className="text-xs text-white/50">{roleLabel[role] ?? role}</p>
           <div className="mt-4 flex flex-col gap-1">
@@ -33,11 +33,11 @@ export function PanelShell({ children, userLabel, role }: { children: React.Reac
               target="_blank"
               className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-semibold text-white/60 transition hover:bg-white/8 hover:text-white"
             >
-              <IconGlobe className="size-4" /> Ver sitio
+              <IconGlobe className="size-4" /> View site
             </Link>
             <form action={signOut}>
               <button className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-semibold text-[#F7A587] transition hover:bg-white/8">
-                <IconLogout className="size-4" /> Cerrar sesión
+                <IconLogout className="size-4" /> Sign out
               </button>
             </form>
           </div>

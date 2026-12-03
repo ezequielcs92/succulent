@@ -16,14 +16,14 @@ export default async function EditarArticuloPage({ params }: { params: Promise<{
     <div className="space-y-6">
       <header className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <Link href="/admin/articulos" className="text-sm font-bold text-[#8F8A80] hover:text-[#DE6439]">
+          <Link href="/admin/posts" className="text-sm font-bold text-[#8F8A80] hover:text-[#DE6439]">
             ← What’s Pouring
           </Link>
           <h1 className={`${pageTitle} mt-2 text-4xl`}>{post.title}</h1>
         </div>
         {post.published ? (
           <Link href={`/whats-pouring/${post.slug}`} target="_blank" className="text-sm font-bold text-[#DE6439] hover:underline">
-            Ver en el sitio →
+            View on site →
           </Link>
         ) : null}
       </header>

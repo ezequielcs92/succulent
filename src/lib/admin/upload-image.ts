@@ -22,12 +22,12 @@ async function comprimir(archivo: File): Promise<Blob> {
   canvas.width = ancho;
   canvas.height = alto;
   const contexto = canvas.getContext("2d");
-  if (!contexto) throw new Error("El navegador no pudo procesar la imagen.");
+  if (!contexto) throw new Error("The browser could not process the image.");
   contexto.drawImage(bitmap, 0, 0, ancho, alto);
   bitmap.close();
 
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/webp", CALIDAD));
-  if (!blob) throw new Error("No se pudo convertir la imagen.");
+  if (!blob) throw new Error("Could not convert the image.");
   return blob;
 }
 
@@ -36,22 +36,22 @@ async function comprimir(archivo: File): Promise<Blob> {
  * deja subir al equipo. No va por una server action porque esas no aceptan más de 1 MB por pedido.
  */
 export async function uploadImage(archivo: File, carpeta: string): Promise<string> {
-  if (!archivo.type.startsWith("image/")) throw new Error(`“${archivo.name}” no es una imagen.`);
-  if (archivo.size > PESO_MAX_ORIGINAL) throw new Error(`“${archivo.name}” pesa más de 25 MB.`);
+  if (!archivo.type.startsWith("image/")) throw new Error(`“${archivo.name}” is not an image.`);
+  if (archivo.size > PESO_MAX_ORIGINAL) throw new Error(`“${archivo.name}” is larger than 25 MB.`);
 
   let blob: Blob;
   try {
     blob = await comprimir(archivo);
   } catch {
-    throw new Error(`No se pudo leer “${archivo.name}”. Probá con JPG, PNG o WebP.`);
+    throw new Error(`Could not read “${archivo.name}”. Try JPG, PNG or WebP.`);
   }
 
   const sufijo = Math.random().toString(36).slice(2, 8);
-  const ruta = `${carpeta || "sin-nombre"}/${Date.now()}-${sufijo}.webp`;
+  const ruta = `${carpeta || "untitled"}/${Date.now()}-${sufijo}.webp`;
 
   const supabase = createClient();
   const { error } = await supabase.storage.from(MEDIA_BUCKET).upload(ruta, blob, { contentType: "image/webp", upsert: false });
-  if (error) throw new Error(`No se pudo subir “${archivo.name}”: ${error.message}`);
+  if (error) throw new Error(`Could not upload “${archivo.name}”: ${error.message}`);
 
   return supabase.storage.from(MEDIA_BUCKET).getPublicUrl(ruta).data.publicUrl;
 }

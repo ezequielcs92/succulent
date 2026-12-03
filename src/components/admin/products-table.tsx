@@ -12,10 +12,10 @@ import { control } from "./theme";
 const POR_PAGINA = 20;
 
 const acciones: { valor: ProductBulkAction; texto: string }[] = [
-  { valor: "mostrar", texto: "Mostrar en el sitio" },
-  { valor: "ocultar", texto: "Ocultar del sitio" },
-  { valor: "categoria", texto: "Cambiar categoría" },
-  { valor: "eliminar", texto: "Eliminar" },
+  { valor: "mostrar", texto: "Show on the site" },
+  { valor: "ocultar", texto: "Hide from the site" },
+  { valor: "categoria", texto: "Change category" },
+  { valor: "eliminar", texto: "Delete" },
 ];
 
 export function ProductsTable({ products, estadoInicial }: { products: AdminProduct[]; estadoInicial?: string }) {
@@ -35,9 +35,9 @@ export function ProductsTable({ products, estadoInicial }: { products: AdminProd
     return products.filter((product) => {
       if (termino && !product.name.toLowerCase().includes(termino) && !product.slug.includes(termino)) return false;
       if (categoria && product.category !== categoria) return false;
-      if (estado === "visibles" && !product.active) return false;
-      if (estado === "ocultos" && product.active) return false;
-      if (estado === "sin-foto" && product.image) return false;
+      if (estado === "visible" && !product.active) return false;
+      if (estado === "hidden" && product.active) return false;
+      if (estado === "no-photo" && product.image) return false;
       return true;
     });
   }, [products, busqueda, categoria, estado]);
@@ -74,7 +74,7 @@ export function ProductsTable({ products, estadoInicial }: { products: AdminProd
     if (!accion) return;
     if (
       accion === "eliminar" &&
-      !window.confirm(`¿Eliminar ${seleccion.size} producto${seleccion.size === 1 ? "" : "s"}? Se borran también sus fotos y no se puede deshacer.`)
+      !window.confirm(`Delete ${seleccion.size} product${seleccion.size === 1 ? "" : "s"}? Their photos are deleted too and this cannot be undone.`)
     ) {
       return;
     }
@@ -86,8 +86,8 @@ export function ProductsTable({ products, estadoInicial }: { products: AdminProd
         return;
       }
       const n = resultado.count ?? 0;
-      const verbo = accion === "eliminar" ? "eliminado" : "actualizado";
-      setMensaje({ tipo: "ok", texto: `Listo: ${n} producto${n === 1 ? "" : "s"} ${verbo}${n === 1 ? "" : "s"}.` });
+      const verbo = accion === "eliminar" ? "deleted" : "updated";
+      setMensaje({ tipo: "ok", texto: `Done: ${n} product${n === 1 ? "" : "s"} ${verbo}.` });
       setSeleccion(new Set());
       setAccion("");
       setValor("");
@@ -102,11 +102,11 @@ export function ProductsTable({ products, estadoInicial }: { products: AdminProd
           type="search"
           value={busqueda}
           onChange={(evento) => filtrar(() => setBusqueda(evento.target.value))}
-          placeholder="Buscar por nombre…"
+          placeholder="Search by name…"
           className={`${control} min-w-[14rem] flex-1`}
         />
         <select value={categoria} onChange={(evento) => filtrar(() => setCategoria(evento.target.value))} className={control}>
-          <option value="">Todas las categorías</option>
+          <option value="">All categories</option>
           {Object.entries(categoryLabel).map(([valor, texto]) => (
             <option key={valor} value={valor}>
               {texto}
@@ -114,10 +114,10 @@ export function ProductsTable({ products, estadoInicial }: { products: AdminProd
           ))}
         </select>
         <select value={estado} onChange={(evento) => filtrar(() => setEstado(evento.target.value))} className={control}>
-          <option value="">Todos los estados</option>
-          <option value="visibles">Visibles</option>
-          <option value="ocultos">Ocultos</option>
-          <option value="sin-foto">Sin foto</option>
+          <option value="">All statuses</option>
+          <option value="visible">Visible</option>
+          <option value="hidden">Hidden</option>
+          <option value="no-photo">No photo</option>
         </select>
       </div>
 
@@ -125,11 +125,11 @@ export function ProductsTable({ products, estadoInicial }: { products: AdminProd
         <p className="text-sm font-semibold text-[#6E6A61]">
           {seleccion.size ? (
             <span className="text-[#DE6439]">
-              {seleccion.size} seleccionado{seleccion.size === 1 ? "" : "s"}
+              {seleccion.size} selected
             </span>
           ) : (
             <>
-              Mostrando {filtrados.length ? (paginaActual - 1) * POR_PAGINA + 1 : 0}–{Math.min(paginaActual * POR_PAGINA, filtrados.length)} de{" "}
+              Showing {filtrados.length ? (paginaActual - 1) * POR_PAGINA + 1 : 0}–{Math.min(paginaActual * POR_PAGINA, filtrados.length)} of{" "}
               {filtrados.length}
             </>
           )}
@@ -144,7 +144,7 @@ export function ProductsTable({ products, estadoInicial }: { products: AdminProd
             disabled={!seleccion.size || aplicando}
             className={`${control} py-2 disabled:opacity-50`}
           >
-            <option value="">Acciones masivas</option>
+            <option value="">Bulk actions</option>
             {acciones.map((item) => (
               <option key={item.valor} value={item.valor}>
                 {item.texto}
@@ -153,7 +153,7 @@ export function ProductsTable({ products, estadoInicial }: { products: AdminProd
           </select>
           {accion === "categoria" ? (
             <select value={valor} onChange={(evento) => setValor(evento.target.value)} className={`${control} py-2`}>
-              <option value="">Elegí…</option>
+              <option value="">Choose…</option>
               {Object.entries(categoryLabel).map(([clave, texto]) => (
                 <option key={clave} value={clave}>
                   {texto}
@@ -167,7 +167,7 @@ export function ProductsTable({ products, estadoInicial }: { products: AdminProd
             disabled={!seleccion.size || !accion || (accion === "categoria" && !valor) || aplicando}
             className="rounded-xl bg-[#1C1C1B] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#3a3a38] disabled:cursor-not-allowed disabled:bg-[#E6E1D6] disabled:text-[#9D978B]"
           >
-            {aplicando ? "Aplicando…" : "Aplicar"}
+            {aplicando ? "Applying…" : "Apply"}
           </button>
         </div>
       </div>
@@ -183,14 +183,14 @@ export function ProductsTable({ products, estadoInicial }: { products: AdminProd
           <thead className="border-b border-[#1C1C1B]/10 bg-[#FAF8F3] text-xs font-bold uppercase tracking-[0.08em] text-[#6E6A61]">
             <tr>
               <th className="w-12 px-4 py-3">
-                <input type="checkbox" checked={todosMarcados} onChange={alternarPagina} aria-label="Seleccionar página" className="accent-[#F1774E]" />
+                <input type="checkbox" checked={todosMarcados} onChange={alternarPagina} aria-label="Select page" className="accent-[#F1774E]" />
               </th>
-              <th className="w-16 px-2 py-3">Foto</th>
-              <th className="px-4 py-3">Producto</th>
-              <th className="px-4 py-3">Categoría</th>
-              <th className="px-4 py-3">Orden</th>
-              <th className="px-4 py-3">Estado</th>
-              <th className="px-4 py-3 text-right">Acciones</th>
+              <th className="w-16 px-2 py-3">Photo</th>
+              <th className="px-4 py-3">Product</th>
+              <th className="px-4 py-3">Category</th>
+              <th className="px-4 py-3">Order</th>
+              <th className="px-4 py-3">Status</th>
+              <th className="px-4 py-3 text-right">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#1C1C1B]/8">
@@ -203,7 +203,7 @@ export function ProductsTable({ products, estadoInicial }: { products: AdminProd
                       type="checkbox"
                       checked={marcado}
                       onChange={() => alternar(product.id)}
-                      aria-label={`Seleccionar ${product.name}`}
+                      aria-label={`Select ${product.name}`}
                       className="accent-[#F1774E]"
                     />
                   </td>
@@ -213,7 +213,7 @@ export function ProductsTable({ products, estadoInicial }: { products: AdminProd
                     </div>
                   </td>
                   <td className="px-4 py-3">
-                    <Link href={`/admin/productos/${product.id}`} className="font-bold text-[#1C1C1B] hover:text-[#DE6439]">
+                    <Link href={`/admin/products/${product.id}`} className="font-bold text-[#1C1C1B] hover:text-[#DE6439]">
                       {product.name}
                     </Link>
                     <p className="text-xs text-[#8F8A80]">{product.slug}</p>
@@ -230,12 +230,12 @@ export function ProductsTable({ products, estadoInicial }: { products: AdminProd
                         product.active ? "bg-emerald-50 text-emerald-700" : "bg-[#F1EBDD] text-[#6E6A61]"
                       }`}
                     >
-                      {product.active ? "Visible" : "Oculto"}
+                      {product.active ? "Visible" : "Hidden"}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-right">
-                    <Link href={`/admin/productos/${product.id}`} className="font-bold text-[#DE6439] hover:underline">
-                      Editar
+                    <Link href={`/admin/products/${product.id}`} className="font-bold text-[#DE6439] hover:underline">
+                      Edit
                     </Link>
                   </td>
                 </tr>
@@ -244,7 +244,7 @@ export function ProductsTable({ products, estadoInicial }: { products: AdminProd
             {!visibles.length ? (
               <tr>
                 <td colSpan={7} className="px-4 py-12 text-center text-[#8F8A80]">
-                  {products.length ? "No hay productos con esos filtros." : "Todavía no hay productos. Creá el primero con “Agregar producto”."}
+                  {products.length ? "No products match these filters." : "No products yet. Create the first one with “Add product”."}
                 </td>
               </tr>
             ) : null}

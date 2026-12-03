@@ -6,8 +6,8 @@ import { overline, pageTitle, primaryButton } from "@/components/admin/theme";
 import { requireStaff } from "@/lib/admin/auth";
 import { POST_ADMIN_COLUMNS } from "@/lib/admin/columns";
 
-export default async function ArticulosPage({ searchParams }: { searchParams: Promise<{ estado?: string; guardado?: string }> }) {
-  const { estado, guardado } = await searchParams;
+export default async function ArticulosPage({ searchParams }: { searchParams: Promise<{ status?: string; saved?: string }> }) {
+  const { status: estado, saved: guardado } = await searchParams;
   const { supabase } = await requireStaff();
   const { data } = await supabase
     .from("posts")
@@ -22,12 +22,12 @@ export default async function ArticulosPage({ searchParams }: { searchParams: Pr
           <p className={overline}>Blog</p>
           <h1 className={pageTitle}>What’s Pouring</h1>
         </div>
-        <Link href="/admin/articulos/nuevo" className={primaryButton}>
-          <IconPlus className="size-4" /> Nuevo artículo
+        <Link href="/admin/posts/new" className={primaryButton}>
+          <IconPlus className="size-4" /> New article
         </Link>
       </header>
 
-      {guardado ? <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">“{guardado}” quedó guardado.</p> : null}
+      {guardado ? <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">“{guardado}” was saved.</p> : null}
 
       <PostsTable posts={(data ?? []) as AdminPost[]} estadoInicial={estado} />
     </div>
