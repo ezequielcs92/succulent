@@ -49,7 +49,10 @@ function SpeciesItem({ s, mobile }: { s: Species; mobile?: boolean }) {
   );
 }
 
-/** Species in pairs that zigzag: one pair on the left (870px, spread), the next on the right (874px, 65px apart). */
+/**
+ * Species in pairs that zigzag: one pair on the left (870px, spread, tops aligned), the next on the
+ * right (874px, 65px apart, centred on each other) — as the two rows of the design.
+ */
 function SpeciesRows({ species }: { species: Species[] }) {
   const pairs: Species[][] = [];
   for (let i = 0; i < species.length; i += 2) pairs.push(species.slice(i, i + 2));
@@ -58,7 +61,7 @@ function SpeciesRows({ species }: { species: Species[] }) {
       {pairs.map((pair, k) =>
         k % 2 === 0 ? (
           <Rise key={k}>
-            <div className="flex items-center justify-between" style={{ width: u(870) }}>
+            <div className="flex items-start justify-between" style={{ width: u(870) }}>
               {pair.map((s) => (
                 <SpeciesItem key={s.name} s={s} />
               ))}
@@ -151,7 +154,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
                     <Rise>
                       <p
                         className="absolute whitespace-nowrap font-heading normal-case"
-                        style={{ left: u(495.78), top: u(139.17), width: u(264), fontSize: u(180), lineHeight: 0.9, transform: "rotate(-2.79deg)" }}
+                        style={{ left: u(495.78), top: u(127.17), width: u(264), fontSize: u(180), lineHeight: 0.9, transform: "rotate(-2.79deg)" }}
                       >
                         Craft
                       </p>
@@ -168,8 +171,9 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
             </div>
 
             {/* The Good Stuff: arrows run off the right edge, title left, copy right-aligned */}
-            <div className="flex" style={{ marginTop: u(100), paddingLeft: u(1384) }}>
-              <Arrows count={8} />
+            {/* the eight arrows point left and end on the right margin */}
+            <div className="flex justify-end" style={{ marginTop: u(100), paddingRight: u(128) }}>
+              <Arrows count={8} flip />
             </div>
             <div style={{ paddingLeft: u(125), paddingRight: u(128) }}>
               <Rise>

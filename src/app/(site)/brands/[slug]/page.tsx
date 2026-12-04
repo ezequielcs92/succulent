@@ -97,7 +97,7 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
               {tiles.length ? (
                 <Rise>
                   <div className="flex items-end" style={{ marginTop: u(100), marginLeft: u(1), gap: u(69) }}>
-                    <h2 className={DISPLAY} style={{ width: u(680), fontSize: u(100), lineHeight: 0.8, letterSpacing: u(-1) }}>
+                    <h2 className={`${DISPLAY} shrink-0 whitespace-nowrap`} style={{ width: u(680), fontSize: u(100), lineHeight: 0.8, letterSpacing: u(-1) }}>
                       The good stuff
                     </h2>
                     <Arrows count={5} />
@@ -120,7 +120,7 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
                     <Rise>
                       <p
                         className="absolute whitespace-nowrap font-heading normal-case"
-                        style={{ left: u(423.47), top: u(155.16), width: u(785), fontSize: u(180), lineHeight: 0.9, transform: "rotate(-2.79deg)" }}
+                        style={{ left: u(423.47), top: u(117.16), width: u(785), fontSize: u(180), lineHeight: 0.9, transform: "rotate(-2.79deg)" }}
                       >
                         Why we love it
                       </p>

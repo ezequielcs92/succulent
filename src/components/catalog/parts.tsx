@@ -85,11 +85,11 @@ export function BottleGrid({ tiles }: { tiles: Tile[] }) {
 }
 
 /** Row of pixel arrows next to "The Good Stuff" (8 pointing left on categories, 5 pointing right on brands). */
-export function Arrows({ count }: { count: 5 | 8 }) {
+export function Arrows({ count, flip }: { count: 5 | 8; flip?: boolean }) {
   const [w, h] = count === 8 ? [866, 41] : [526.074, 41];
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={count === 8 ? "/images/ui/arrows-8.svg" : "/images/ui/arrows-5.svg"} alt="" aria-hidden className="block max-w-none" style={{ width: u(w), height: u(h) }} />
+    <img src={count === 8 ? "/images/ui/arrows-8.svg" : "/images/ui/arrows-5.svg"} alt="" aria-hidden className="block max-w-none" style={{ width: u(w), height: u(h), transform: flip ? "scaleX(-1)" : undefined }} />
   );
 }
 
