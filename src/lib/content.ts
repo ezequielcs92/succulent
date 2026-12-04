@@ -109,20 +109,24 @@ export async function getPost(slug: string): Promise<Post | null> {
   );
 }
 
-/** Visible products with a photo, in the order set in the panel. */
+/** Visible brands (one bottle each) with a photo, in the order set in the panel: the Home "Pour In" grid. */
 export async function getProducts(): Promise<Product[]> {
   if (!hasSupabaseEnv()) return staticProducts;
   return orFallback(
-    "products",
+    "brands",
     () =>
       createPublicClient()
-        .from("products")
-        .select("name, category, image")
+        .from("brands")
+        .select("name, category, image, slug, page_published")
         .eq("active", true)
         .not("image", "is", null)
         .order("position", { ascending: true })
         .order("name", { ascending: true }),
-    (data) => data as Product[],
+    (data) =>
+      (data as (Product & { slug: string; page_published: boolean })[]).map(({ slug, page_published, ...p }) => ({
+        ...p,
+        href: page_published ? `/brands/${slug}` : null,
+      })),
     () => staticProducts,
   );
 }

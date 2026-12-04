@@ -5,6 +5,8 @@ export interface Product {
   category: Category;
   /** Photo under /public/images/products */
   image: string;
+  /** Brand page, once it is published from the panel */
+  href?: string | null;
 }
 
 export const categories: { id: Category; label: string; exploreLabel: string }[] = [

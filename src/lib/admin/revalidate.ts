@@ -11,8 +11,11 @@ export function revalidateBlog(slugs: string[] = []) {
   slugs.forEach((slug) => revalidatePath(`/whats-pouring/${slug}`));
 }
 
-/** Public pages that show products (today only the Home "Pour In" grid). */
+/** Public pages that show brands, products or categories: the Home grid and every catalogue page. */
 export function revalidateCatalogue() {
   revalidatePath("/admin", "layout");
   revalidatePath("/");
+  // dynamic patterns must name the route group the pages live in
+  revalidatePath("/(site)/the-good-stuff/[category]", "page");
+  revalidatePath("/(site)/brands/[slug]", "page");
 }

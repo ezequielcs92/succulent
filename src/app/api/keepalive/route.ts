@@ -16,10 +16,10 @@ export async function GET(request: Request) {
   }
   if (!hasSupabaseEnv()) return NextResponse.json({ ok: false, reason: "supabase not configured" }, { status: 503 });
 
-  const { count, error } = await createPublicClient().from("products").select("id", { count: "exact", head: true });
+  const { count, error } = await createPublicClient().from("brands").select("id", { count: "exact", head: true });
   if (error) {
     console.error(`[keepalive] ${error.message}`);
     return NextResponse.json({ ok: false, error: error.message }, { status: 502 });
   }
-  return NextResponse.json({ ok: true, products: count, at: new Date().toISOString() });
+  return NextResponse.json({ ok: true, brands: count, at: new Date().toISOString() });
 }

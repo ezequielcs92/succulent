@@ -58,9 +58,9 @@ export default async function AdminPage() {
     supabase.from("posts").select("id", { count: "exact", head: true }).eq("published", false),
     supabase.from("posts").select("id", { count: "exact", head: true }).is("cover_image", null),
     supabase.from("posts").select("id", { count: "exact", head: true }).eq("featured", true).eq("published", true),
-    supabase.from("products").select("id", { count: "exact", head: true }).eq("active", true),
-    supabase.from("products").select("id", { count: "exact", head: true }).eq("active", false),
-    supabase.from("products").select("id", { count: "exact", head: true }).is("image", null),
+    supabase.from("brands").select("id", { count: "exact", head: true }).eq("active", true),
+    supabase.from("brands").select("id", { count: "exact", head: true }).eq("active", false),
+    supabase.from("brands").select("id", { count: "exact", head: true }).is("image", null),
     supabase.from("posts").select("id, title, published_on, updated_at").eq("published", false).order("updated_at", { ascending: false }).limit(5),
     supabase.from("posts").select("id, title, slug, published, featured, published_on").order("published_on", { ascending: false }).limit(6),
   ]);
@@ -70,8 +70,8 @@ export default async function AdminPage() {
       ? [{ texto: "No published article is featured: the listing leads with the newest", href: "/admin/posts?status=published", Icon: IconArticle }]
       : []),
     ...(sinPortada ? [{ texto: `${plural(sinPortada, "article", "articles")} without a cover photo`, href: "/admin/posts?status=no-cover", Icon: IconImage }] : []),
-    ...(sinFoto ? [{ texto: `${plural(sinFoto, "product", "products")} without a photo (not shown)`, href: "/admin/products?status=no-photo", Icon: IconImage }] : []),
-    ...(ocultos ? [{ texto: `${plural(ocultos, "product", "products")} hidden from the site`, href: "/admin/products?status=hidden", Icon: IconEyeOff }] : []),
+    ...(sinFoto ? [{ texto: `${plural(sinFoto, "brand", "brands")} without a bottle photo (not shown)`, href: "/admin/brands?status=no-photo", Icon: IconImage }] : []),
+    ...(ocultos ? [{ texto: `${plural(ocultos, "brand", "brands")} hidden from the site`, href: "/admin/brands?status=hidden", Icon: IconEyeOff }] : []),
   ];
 
   return (
@@ -104,18 +104,18 @@ export default async function AdminPage() {
           Icon={IconDraft}
         />
         <StatCard
-          title="Visible products"
+          title="Visible brands"
           value={visibles ?? 0}
           detail="In the Home “Pour In” section"
-          href="/admin/products?status=visible"
+          href="/admin/brands?status=visible"
           tone="bg-emerald-50 text-emerald-600"
           Icon={IconBottle}
         />
         <StatCard
-          title="Hidden products"
+          title="Hidden brands"
           value={ocultos ?? 0}
           detail="Saved but off the site"
-          href="/admin/products?status=hidden"
+          href="/admin/brands?status=hidden"
           tone="bg-[#FDF0EA] text-[#DE6439]"
           Icon={IconEyeOff}
         />
@@ -184,8 +184,8 @@ export default async function AdminPage() {
             >
               <IconPlus className="size-4" /> New article
             </Link>
-            <Link href="/admin/products/new" className="rounded-xl bg-[#F1774E] px-4 py-3.5 text-center text-sm font-bold transition hover:bg-[#DE6439]">
-              Add product
+            <Link href="/admin/brands/new" className="rounded-xl bg-[#F1774E] px-4 py-3.5 text-center text-sm font-bold transition hover:bg-[#DE6439]">
+              Add brand
             </Link>
             <Link href="/whats-pouring" target="_blank" className="rounded-xl bg-white/10 px-4 py-3.5 text-center text-sm font-bold transition hover:bg-white/15">
               View What’s Pouring

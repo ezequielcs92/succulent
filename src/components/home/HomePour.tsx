@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { Canvas, ArrowCta, Rise } from "@/components/ui/canvas";
 import { categories, type Category, type Product } from "@/data/products";
@@ -52,6 +53,16 @@ function Tab({
   );
 }
 
+function Wrap({ href, children }: { href?: string | null; children: React.ReactNode }) {
+  return href ? (
+    <Link href={href} className="group block">
+      {children}
+    </Link>
+  ) : (
+    <>{children}</>
+  );
+}
+
 function Grid({ products, category, mobile }: { products: Product[]; category: Category; mobile: boolean }) {
   const items = products.filter((p) => p.category === category);
   const imgH = mobile ? 255 : 434;
@@ -70,18 +81,21 @@ function Grid({ products, category, mobile }: { products: Product[]; category: C
       {/* bottles rise one after another across each row; switching tabs replays it */}
       {items.map((p, i) => (
         <Rise key={p.name} delay={(i % cols) * 0.09} distance={90}>
-          <div className="relative overflow-hidden" style={{ height: u(imgH) }}>
-            <Image
-              src={p.image}
-              alt={p.name}
-              fill
-              sizes={mobile ? "50vw" : "20vw"}
-              className="object-cover transition-transform duration-700 hover:scale-[1.03]"
-            />
-          </div>
-          <p className="font-mono" style={{ marginTop: u(15), fontSize: u(mobile ? 16 : 24), lineHeight: 1.2, maxWidth: u(mobile ? 186 : 235) }}>
-            {p.name}
-          </p>
+          {/* a bottle links to its brand page once that page is published */}
+          <Wrap href={p.href}>
+            <div className="relative overflow-hidden" style={{ height: u(imgH) }}>
+              <Image
+                src={p.image}
+                alt={p.name}
+                fill
+                sizes={mobile ? "50vw" : "20vw"}
+                className="object-cover transition-transform duration-700 hover:scale-[1.03]"
+              />
+            </div>
+            <p className="font-mono transition-colors group-hover:text-brand-orange" style={{ marginTop: u(15), fontSize: u(mobile ? 16 : 24), lineHeight: 1.2, maxWidth: u(mobile ? 186 : 235) }}>
+              {p.name}
+            </p>
+          </Wrap>
         </Rise>
       ))}
     </div>
