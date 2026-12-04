@@ -33,9 +33,16 @@ function Photo({ src, h, stretch }: { src: string; h?: number; stretch?: boolean
   );
 }
 
+/**
+ * Figma snaps text line heights to whole pixels: 18px at 120% renders on a 22px pitch, not 21.6px.
+ * It only shows on long copy, where the fraction adds up (17px over the article body), so the
+ * article body uses the rounded pitch.
+ */
+const pitch = (fs: number, lh: number) => u(Math.round(fs * lh));
+
 function Paras({ items, fs, lh }: { items: string[]; fs: number; lh: number }) {
   return (
-    <div className="min-w-0 flex-1 font-mono" style={{ fontSize: u(fs), lineHeight: lh, display: "flex", flexDirection: "column", gap: u(fs * lh) }}>
+    <div className="min-w-0 flex-1 font-mono" style={{ fontSize: u(fs), lineHeight: pitch(fs, lh), display: "flex", flexDirection: "column", gap: pitch(fs, lh) }}>
       {items.map((t) => (
         <p key={t.slice(0, 24)}>{t}</p>
       ))}
@@ -81,7 +88,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                   </div>
                 </Rise>
                 <Rise>
-                  <div className="font-mono" style={{ fontSize: u(18), lineHeight: 1.2, display: "flex", flexDirection: "column", gap: u(21.6) }}>
+                  <div className="font-mono" style={{ fontSize: u(18), lineHeight: pitch(18, 1.2), display: "flex", flexDirection: "column", gap: pitch(18, 1.2) }}>
                     {b.intro.map((t) => (
                       <p key={t.slice(0, 24)}>{t}</p>
                     ))}
@@ -114,7 +121,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                   </div>
                 </Rise>
                 <Rise>
-                  <p className="font-mono" style={{ fontSize: u(18), lineHeight: 1.2 }}>
+                  <p className="font-mono" style={{ fontSize: u(18), lineHeight: pitch(18, 1.2) }}>
                     {b.closing}
                   </p>
                 </Rise>
