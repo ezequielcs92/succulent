@@ -302,3 +302,15 @@ html:not([data-age-ok="1"]) body:has(.age-gate) {
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
 }
+
+/* Scroll focus (components/ui/scroll-focus.tsx): blur follows the text size, scale keeps the layout still */
+[data-focus-item] {
+  transition: opacity 0.35s ease, filter 0.35s ease, transform 0.35s ease;
+}
+[data-focus-item][data-focus="off"] {
+  opacity: 0.22;
+  filter: blur(0.22em);
+}
+[data-focus-item][data-focus="on"] {
+  transform: scale(1.2);
+}

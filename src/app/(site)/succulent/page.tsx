@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowCta, Canvas, Pic, Rise, T } from "@/components/ui/canvas";
 import CtaBand from "@/components/sections/CtaBand";
+import ScrollFocus from "@/components/ui/scroll-focus";
 import { u } from "@/lib/u";
 
 export const metadata: Metadata = {
@@ -110,8 +111,8 @@ function Desktop() {
       <T x={827} y={4423} w={491}>{copy.encounters}</T>
       <T x={952} y={4649} w={432} ta="right">{copy.grow}</T>
 
-      {/* We believe in doing things together */}
-      <div
+      {/* We believe in doing things together: the paragraphs take focus one by one while scrolling */}
+      <ScrollFocus
         className="absolute flex flex-col items-center text-center"
         style={{ left: u(129), top: u(4852), width: u(1256), gap: u(70) }}
       >
@@ -120,24 +121,18 @@ function Desktop() {
             {believe.title}
           </h2>
         </Rise>
-        <Rise>
-          <div className="flex flex-col items-center font-mono whitespace-pre-wrap" style={{ gap: u(65), fontSize: u(18), lineHeight: 1.2, width: u(373) }}>
-            <p>{believe.a}</p>
-            <p>{believe.b}</p>
-            <p>{believe.c}</p>
-          </div>
-        </Rise>
-        <Rise>
-          <p className="font-mono whitespace-pre-wrap" style={{ width: u(489), fontSize: u(18), lineHeight: 1.2, marginTop: u(4) }}>
-            {believe.d}
-          </p>
-        </Rise>
-        <Rise>
-          <p className="font-mono whitespace-pre-wrap" style={{ width: u(489), fontSize: u(18), lineHeight: 1.2 }}>
-            {believe.e}
-          </p>
-        </Rise>
-      </div>
+        <div className="flex flex-col items-center font-mono whitespace-pre-wrap" style={{ gap: u(65), fontSize: u(18), lineHeight: 1.2, width: u(373) }}>
+          <p data-focus-item>{believe.a}</p>
+          <p data-focus-item>{believe.b}</p>
+          <p data-focus-item>{believe.c}</p>
+        </div>
+        <p data-focus-item className="font-mono whitespace-pre-wrap" style={{ width: u(489), fontSize: u(18), lineHeight: 1.2, marginTop: u(4) }}>
+          {believe.d}
+        </p>
+        <p data-focus-item className="font-mono whitespace-pre-wrap" style={{ width: u(489), fontSize: u(18), lineHeight: 1.2 }}>
+          {believe.e}
+        </p>
+      </ScrollFocus>
     </Canvas>
   );
 }
@@ -257,15 +252,13 @@ function Mobile() {
             {believe.title}
           </h2>
         </Rise>
-        <div className="flex flex-col items-center text-center" style={{ marginTop: u(40), gap: u(40) }}>
+        <ScrollFocus className="flex flex-col items-center text-center" style={{ marginTop: u(40), gap: u(40) }}>
           {[believe.a, believe.b, believe.c, believe.d, believe.e].map((t) => (
-            <Rise key={t}>
-              <p className="whitespace-pre-wrap font-mono" style={{ width: u(260), fontSize: u(14), lineHeight: 1.4 }}>
-                {t}
-              </p>
-            </Rise>
+            <p key={t} data-focus-item className="whitespace-pre-wrap font-mono" style={{ width: u(260), fontSize: u(14), lineHeight: 1.4 }}>
+              {t}
+            </p>
           ))}
-        </div>
+        </ScrollFocus>
       </div>
     </Canvas>
   );
