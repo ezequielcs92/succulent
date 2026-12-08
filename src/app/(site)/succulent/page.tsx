@@ -52,10 +52,37 @@ const believe = {
   e: "Connected by craft.\nBy curiosity.\nBy a shared appreciation for The Good Stuff!",
 };
 
+/* "We believe": each paragraph gets most of a screen, so they take focus one at a time while scrolling
+   (designer's request; the frame stacks them close together). */
+const SCREEN = "flex min-h-[80svh] items-center justify-center";
+
+function Believe() {
+  const lines = [believe.a, believe.b, believe.c, believe.d, believe.e];
+  return (
+    <Canvas w={1512}>
+      <ScrollFocus className="flex flex-col items-center text-center" style={{ marginLeft: u(129), width: u(1256) }}>
+        <Rise>
+          <h2 className="font-display font-black uppercase" style={{ width: u(1002), fontSize: u(100), lineHeight: 0.8, letterSpacing: u(-1) }}>
+            {believe.title}
+          </h2>
+        </Rise>
+        {lines.map((t, i) => (
+          <div key={t} className={SCREEN}>
+            {/* column widths of the frame: 373px for the first three, 489px for the last two */}
+            <p data-focus-item className="whitespace-pre-wrap font-mono" style={{ width: u(i < 3 ? 373 : 489), fontSize: u(18), lineHeight: 1.2 }}>
+              {t}
+            </p>
+          </div>
+        ))}
+      </ScrollFocus>
+    </Canvas>
+  );
+}
+
 /* ───────── Desktop (1512px frame). Figma y has 800 subtracted: the header owns 0–800. ───────── */
 function Desktop() {
   return (
-    <Canvas w={1512} h={5765}>
+    <Canvas w={1512} h={4852}>
       {/* What drives us forward? */}
       <T as="h2" x={129} y={263.5} w={617} fs={100} ls={-1} lh={0.8} f="display">
         What drives us forward?
@@ -110,29 +137,6 @@ function Desktop() {
       <T x={952} y={4329} w={432} ta="right">{copy.suppers}</T>
       <T x={827} y={4423} w={491}>{copy.encounters}</T>
       <T x={952} y={4649} w={432} ta="right">{copy.grow}</T>
-
-      {/* We believe in doing things together: the paragraphs take focus one by one while scrolling */}
-      <ScrollFocus
-        className="absolute flex flex-col items-center text-center"
-        style={{ left: u(129), top: u(4852), width: u(1256), gap: u(70) }}
-      >
-        <Rise>
-          <h2 className="font-display font-black uppercase" style={{ width: u(1002), fontSize: u(100), lineHeight: 0.8, letterSpacing: u(-1) }}>
-            {believe.title}
-          </h2>
-        </Rise>
-        <div className="flex flex-col items-center font-mono whitespace-pre-wrap" style={{ gap: u(65), fontSize: u(18), lineHeight: 1.2, width: u(373) }}>
-          <p data-focus-item>{believe.a}</p>
-          <p data-focus-item>{believe.b}</p>
-          <p data-focus-item>{believe.c}</p>
-        </div>
-        <p data-focus-item className="font-mono whitespace-pre-wrap" style={{ width: u(489), fontSize: u(18), lineHeight: 1.2, marginTop: u(4) }}>
-          {believe.d}
-        </p>
-        <p data-focus-item className="font-mono whitespace-pre-wrap" style={{ width: u(489), fontSize: u(18), lineHeight: 1.2 }}>
-          {believe.e}
-        </p>
-      </ScrollFocus>
     </Canvas>
   );
 }
@@ -252,11 +256,13 @@ function Mobile() {
             {believe.title}
           </h2>
         </Rise>
-        <ScrollFocus className="flex flex-col items-center text-center" style={{ marginTop: u(40), gap: u(40) }}>
+        <ScrollFocus className="flex flex-col items-center text-center">
           {[believe.a, believe.b, believe.c, believe.d, believe.e].map((t) => (
-            <p key={t} data-focus-item className="whitespace-pre-wrap font-mono" style={{ width: u(260), fontSize: u(14), lineHeight: 1.4 }}>
-              {t}
-            </p>
+            <div key={t} className={SCREEN}>
+              <p data-focus-item className="whitespace-pre-wrap font-mono" style={{ width: u(260), fontSize: u(14), lineHeight: 1.4 }}>
+                {t}
+              </p>
+            </div>
           ))}
         </ScrollFocus>
       </div>
@@ -299,6 +305,7 @@ export default function SucculentPage() {
       <div className="bg-brand-cream text-brand-black">
         <div className="hidden lg:block">
           <Desktop />
+          <Believe />
         </div>
         <div className="lg:hidden">
           <Mobile />
