@@ -68,8 +68,8 @@ function Believe() {
         </Rise>
         {lines.map((t, i) => (
           <div key={t} className={SCREEN}>
-            {/* column widths of the frame: 373px for the first three, 489px for the last two */}
-            <p data-focus-item className="whitespace-pre-wrap font-mono" style={{ width: u(i < 3 ? 373 : 489), fontSize: u(18), lineHeight: 1.2 }}>
+            {/* 32px at the designer's request; the frame's columns (373 / 489px at 18px) grow with it, so lines break alike */}
+            <p data-focus-item className="whitespace-pre-wrap font-mono" style={{ width: u(i < 3 ? 663 : 869), fontSize: u(32), lineHeight: 1.2 }}>
               {t}
             </p>
           </div>
@@ -259,7 +259,7 @@ function Mobile() {
         <ScrollFocus className="flex flex-col items-center text-center">
           {[believe.a, believe.b, believe.c, believe.d, believe.e].map((t) => (
             <div key={t} className={SCREEN}>
-              <p data-focus-item className="whitespace-pre-wrap font-mono" style={{ width: u(260), fontSize: u(14), lineHeight: 1.4 }}>
+              <p data-focus-item className="whitespace-pre-wrap font-mono" style={{ width: u(327), fontSize: u(24), lineHeight: 1.3 }}>
                 {t}
               </p>
             </div>
